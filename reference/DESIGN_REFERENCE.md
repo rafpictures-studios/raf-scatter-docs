@@ -83,7 +83,7 @@ One radius system, applied everywhere:
 ## 1.5 Layout
 
 - **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, a one-line credit, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
-- **Content column:** every page starts at the same left edge (sidebar + 2.5 rem padding). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content, not at the window edge.
+- **Content block:** one 62 rem block, centred in the space right of the sidebar, so wide screens get breathing room on the left. Docs pages: 42 rem text + 2 × 2.5 rem padding + the 15 rem "On this page" list directly right of it. Home: 57 rem + 2 × 2.5 rem padding (no list). Both start at the same left edge.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
 - **Home:** hero → three-cell bento → key features in two grouped columns → closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
@@ -104,7 +104,7 @@ One radius system, applied everywhere:
 
 ## 1.7 Motion
 
-- **Page navigation** cross-fades the content (320 ms, ease-in-out `cubic-bezier(0.45, 0, 0.55, 1)`) using cross-document View Transitions. The sidebar card and header stay still. Browsers without support navigate normally.
+- **Page navigation** (cross-document View Transitions): the content area fades out (200 ms), then the new content fades in (360 ms, starting at 140 ms), both ease-in-out `cubic-bezier(0.45, 0, 0.55, 1)`. Background, sidebar card and header stay still. Browsers without support navigate normally.
 - The home hero enters in sequence: headline, text, buttons, media (fade + 10 px rise, 80 ms stagger). This sets the reading order.
 - Docs page content has no extra entrance animation beyond the page cross-fade.
 - Hover feedback is quick (150 ms, `cubic-bezier(0.16, 1, 0.3, 1)`): nav items get a hover background and a 2 px nudge; bento icons lift slightly.
