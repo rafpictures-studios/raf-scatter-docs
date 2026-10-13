@@ -83,7 +83,7 @@ One radius system, applied everywhere:
 ## 1.5 Layout
 
 - **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
-- **Content column:** every page starts at the same left edge (sidebar + 2.5 rem padding). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
+- **Content column:** every page starts at the same left edge: sidebar + 3.5 rem gap (5 rem from 72 rem wide). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
 - **Home:** hero → three-cell bento → key features in two grouped columns → closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
@@ -100,6 +100,7 @@ One radius system, applied everywhere:
 | **Tables** | Surface-coloured header row, one hairline between body rows, 12 px outer radius. |
 | **Icon tiles** (effectors, brushes) | Dark image well with the add-on icon centred, title and a plain-text note underneath. |
 | **Screenshots** | Dark image well. Until the real file exists: a quiet placeholder with the B2 description and the expected file name, set in the bottom-left corner. |
+| **Footer** | Under the prev / next links on every page: a hairline, then one quiet line: "RAF Scatter is made by **Rizki Alfajri**, RAF Pictures." with Instagram and YouTube links on the right (URLs in `src/data/product.ts`). |
 | **Icons** | Add-on icons from `reference/icons/` for product concepts. Interface glyphs (sun, moon, arrow, package) come from **Phosphor** only. No hand-drawn SVG icons. |
 
 ## 1.7 Motion

@@ -21,6 +21,7 @@ export default defineConfig({
 				'./src/styles/custom.css',
 			],
 			components: {
+				Footer: './src/components/overrides/Footer.astro',
 				Header: './src/components/overrides/Header.astro',
 				Hero: './src/components/overrides/Hero.astro',
 				MobileMenuToggle: './src/components/overrides/MobileMenuToggle.astro',
