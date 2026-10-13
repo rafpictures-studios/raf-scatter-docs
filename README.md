@@ -31,7 +31,6 @@ Rebuild and the placeholder is replaced automatically.
 
 ## Still placeholders
 
-- `product.downloadUrl` — Download button shows "link coming soon".
 - `product.releaseDate` — Changelog shows "to be announced".
 - Add brush icon — tile shows "icon to come".
 - Biome Packs icon — uses Phosphor's `package` glyph until there is an add-on icon for packs.
@@ -42,5 +41,4 @@ The look follows `reference/DESIGN_REFERENCE.md`, checked against the design-tas
 no em-dashes in visible text, sentence-case labels (no tracked uppercase), one accent (brand violet),
 one radius system (12px containers, 8px controls), Phosphor icons only, motion only on the home hero.
 Type is Geist + Geist Mono. Notes (`:::note`, `:::caution`…) render as quiet run-in paragraphs on a grey
-surface: no icon, no side stripe; only caution/danger titles get colour.
-- `site` in `astro.config.mjs` — set to the live URL (enables sitemap).
+surface: no icon, no side stripe, fully monochrome.

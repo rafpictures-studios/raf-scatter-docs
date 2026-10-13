@@ -4,8 +4,12 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	// TODO: set to the live URL once the Vercel domain is known (enables sitemap + canonical URLs).
-	// site: 'https://example.vercel.app',
+	// Live URL (WEBSITE_GUIDE §B3). Enables the sitemap and canonical URLs.
+	site: 'https://raf-scatter-docs.vercel.app',
+	// "Effectors" were renamed to "Masks" (WEBSITE_GUIDE §B3); keep the old URL working.
+	redirects: {
+		'/guide/effectors/': '/guide/masks/',
+	},
 	integrations: [
 		starlight({
 			title: 'RAF Scatter',
@@ -50,7 +54,7 @@ export default defineConfig({
 						{ label: 'Paint Mode', slug: 'guide/paint-mode' },
 						{ label: 'Procedural Mode', slug: 'guide/procedural-mode' },
 						{ label: 'Instances & Scatter Library', slug: 'guide/instances-library' },
-						{ label: 'Effectors', slug: 'guide/effectors' },
+						{ label: 'Masks', slug: 'guide/masks' },
 					],
 				},
 				{ label: 'Biomes', slug: 'biomes' },

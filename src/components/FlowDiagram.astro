@@ -1,5 +1,5 @@
 ---
-/** The workflow chain from WEBSITE_GUIDE §4: Target Ground → Scatter System → Effectors. */
+/** The workflow chain from WEBSITE_GUIDE §4: Target Ground → Scatter System → Masks. */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { icons } from '../data/icons';
@@ -7,11 +7,11 @@ import { icons } from '../data/icons';
 const steps = [
 	{ title: 'Target Ground', text: 'The mesh the scatter sits on. One mesh can be one ground only.' },
 	{ title: 'Scatter System', text: 'One layer of points + instances. Paint or Procedural, fixed at creation.' },
-	{ title: 'Effectors', text: 'Masks that remove or keep points. They stack; the newest is on top.' },
+	{ title: 'Masks', text: 'Filters that remove or keep points. They stack; the newest is on top.' },
 ];
 ---
 
-<figure class="flow not-content" aria-label="Target Ground, then Scatter System, then Effectors">
+<figure class="flow not-content" aria-label="Target Ground, then Scatter System, then Masks">
 	{
 		steps.map((step, i) => (
 			<>

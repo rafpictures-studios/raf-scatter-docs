@@ -1,7 +1,7 @@
 ---
-title: Effectors
-description: 'Texture, Position, Slope, Proximity and Vertex masks: what they do, their settings, Edge Blend, and how to copy and paste them.'
-lead: Effectors are masks in a system's stack that remove or keep points. They stack, and the newest is on top.
+title: Masks
+description: 'Texture, Position, Slope, Proximity and Vertex masks: what they filter, their settings, Edge Blend, and how to copy and paste them.'
+lead: Masks are filters in a system's stack that remove or keep points. They stack, and the newest is on top.
 ---
 
 import { Badge } from '@astrojs/starlight/components';
@@ -18,11 +18,11 @@ import IconTiles from '../../../components/IconTiles.astro';
 	]}
 />
 
-Add effectors with **+** in the *Effectors* section. Each has an **Invert** option, and most have an optional **Edge Blend** that breaks up the mask border with noise.
+Add masks with **+** in the *Masks* section. Each has an **Invert** option, and most have an optional **Edge Blend** that breaks up the mask border with noise.
 
 ## At a glance
 
-| Effector | Masks by | Available in |
+| Mask | Filters by | Available in |
 |---|---|---|
 | **Texture Mask** | A procedural or image texture | Paint & Procedural |
 | **Position Mask** | Height / position on an axis | Paint & Procedural |
@@ -32,65 +32,65 @@ Add effectors with **+** in the *Effectors* section. Each has an **Invert** opti
 
 ## Texture Mask
 
-Masks by a procedural or image texture.
+Filters by a procedural or image texture.
 
 - **Type:** **Noise / Voronoi / Wave / Image**.
 - Invert Color, Level, Scale, Detail, Roughness, Seed (per type).
 - **Image:** Image + Scale UV.
 - **Wave** adds Across, Distortion, Distortion Scale, Offset.
 
-<Screenshot name="effector-texture" />
+<Screenshot name="mask-texture" />
 
 ## Position Mask
 
-Masks by height / position on an axis.
+Filters by height / position on an axis.
 
 - Axis, Position, Level, Invert, Edge Blend.
 
-<Screenshot name="effector-position" />
+<Screenshot name="mask-position" />
 
 ## Slope Mask <Badge text="Procedural only" variant="tip" />
 
-Masks by surface steepness.
+Filters by surface steepness.
 
 - Position, Rotate X, Rotate Y, Invert, Edge Blend.
 
-<Screenshot name="effector-slope" />
+<Screenshot name="mask-slope" />
 
 ## Proximity Mask
 
-Masks by distance to an object or collection.
+Filters by distance to an object or collection.
 
 - Object / Collection target, Distance, Invert, Edge Blend.
 
-<Screenshot name="effector-proximity" />
+<Screenshot name="mask-proximity" />
 
 ## Vertex Mask <Badge text="Procedural only" variant="tip" />
 
-Masks by a painted vertex group on the ground.
+Filters by a painted vertex group on the ground.
 
 - **Paint New** (**Start Paint** opens Weight Paint on the ground) or **Existing Group**.
 - Invert, Edge Blend.
 
-<Screenshot name="effector-vertex" />
+<Screenshot name="mask-vertex" />
 
 ## Edge Blend
 
-An optional setting on most effectors that breaks up the mask border with noise. Settings: Mode, Value, Seed, Scale, Detail, Roughness.
+An optional setting on most masks that breaks up the mask border with noise. Settings: Mode, Value, Seed, Scale, Detail, Roughness.
 
-## Managing effectors
+## Managing masks
 
-- Side column: **+** Add effector, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
+- Side column: **+** Add mask, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
 - **Selecting:** click selects one; **Shift-click** or **Ctrl-click** adds/removes from the selection (like the Outliner). Unselected rows are dimmed while several are selected. Double-click renames.
-- **Copy Selected / Paste:** copy one or more effectors (with all values) and paste them on top of another system's stack, also across systems.
-- Eye / camera icons toggle the effector; **Alt-click** isolates it.
+- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of another system's stack, also across systems.
+- Eye / camera icons toggle the mask; **Alt-click** isolates it.
 
-<Screenshot name="effectors-copy-paste" />
+<Screenshot name="masks-copy-paste" />
 
 :::caution[Paint systems]
-Slope and Vertex masks are skipped when pasting into a Paint system. They also go missing when a biome loads them into a Paint system: those two effectors work only in Procedural systems.
+Slope and Vertex masks are skipped when pasting into a Paint system. They also go missing when a biome loads them into a Paint system: those two masks work only in Procedural systems.
 :::
 
 ## Seeds
 
-Every **Seed** value has a dice button that rolls a new random seed. New effectors start with a random seed so two of them never look identical.
+Every **Seed** value has a dice button that rolls a new random seed. New masks start with a random seed so two of them never look identical.

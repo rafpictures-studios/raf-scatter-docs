@@ -14,7 +14,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 - **Add Selected as Ground** uses the active mesh.
 
 :::note
-Removing a ground also removes every scatter system and effector built on it (you are asked to confirm). The ground mesh itself and your assets are never deleted.
+Removing a ground also removes every scatter system and mask built on it (you are asked to confirm). The ground mesh itself and your assets are never deleted.
 :::
 
 ## Scatter System
@@ -35,15 +35,15 @@ For Paint systems.
 
 For Procedural systems: **Density**, **Distance Min**, **Seed**, then **Use Instances** and its settings. → [Procedural Mode](/guide/procedural-mode/)
 
-## Effectors
+## Masks
 
 Collapsed by default. A list of the masks of the active system plus their settings.
 
-- Side column: **+** Add effector, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
+- Side column: **+** Add mask, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
 - **Selecting:** click selects one; **Shift-click** or **Ctrl-click** adds/removes from the selection (like the Outliner). Unselected rows are dimmed while several are selected. Double-click renames.
-- **Copy Selected / Paste:** copy one or more effectors (with all values) and paste them on top of another system's stack, also across systems. Slope and Vertex masks are skipped when pasting into a Paint system.
-- Eye / camera icons toggle the effector; **Alt-click** isolates it.
+- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of another system's stack, also across systems. Slope and Vertex masks are skipped when pasting into a Paint system.
+- Eye / camera icons toggle the mask; **Alt-click** isolates it.
 
-<Screenshot name="effectors-copy-paste" />
+<Screenshot name="masks-copy-paste" />
 
-Every effector and its settings: [Effectors](/guide/effectors/).
+Every mask and its settings: [Masks](/guide/masks/).

@@ -15,8 +15,8 @@ export interface ShotSpec {
 
 export const screenshots = {
 	'npanel-overview': {
-		description: 'N-panel overview with a ground, two systems, and the Effectors section open.',
-		alt: 'The RAF Scatter N-panel with a Target Ground, two scatter systems and the Effectors section open.',
+		description: 'N-panel overview with a ground, two systems, and the Masks section open.',
+		alt: 'The RAF Scatter N-panel with a Target Ground, two scatter systems and the Masks section open.',
 	},
 	'painting-session': {
 		description: 'Painting session: brush toolbar, ring cursor, HUD.',
@@ -31,29 +31,29 @@ export const screenshots = {
 		description: 'Procedural Mode with instances.',
 		alt: 'A Procedural scatter system with instances on the ground and its settings in the N-panel.',
 	},
-	'effector-texture': {
+	'mask-texture': {
 		description: 'Texture Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Texture Mask with Edge Blend.',
 	},
-	'effector-position': {
+	'mask-position': {
 		description: 'Position Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Position Mask with Edge Blend.',
 	},
-	'effector-slope': {
+	'mask-slope': {
 		description: 'Slope Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Slope Mask with Edge Blend.',
 	},
-	'effector-proximity': {
+	'mask-proximity': {
 		description: 'Proximity Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Proximity Mask with Edge Blend.',
 	},
-	'effector-vertex': {
+	'mask-vertex': {
 		description: 'Vertex Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Vertex Mask with Edge Blend.',
 	},
-	'effectors-copy-paste': {
-		description: 'Effector multi-select + Copy/Paste.',
-		alt: 'Several effectors selected in the Effectors list, with Copy Selected and Paste in the side column.',
+	'masks-copy-paste': {
+		description: 'Mask multi-select + Copy/Paste.',
+		alt: 'Several masks selected in the Masks list, with Copy Selected and Paste in the side column.',
 	},
 	'biome-browser-my-biomes': {
 		description: 'Biome browser dialog, My Biomes view.',
