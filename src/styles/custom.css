@@ -440,17 +440,17 @@ mobile-starlight-toc summary {
 		padding-top: 2rem !important;
 	}
 	.content-panel {
-		padding-inline: 3.5rem 2.5rem;
+		padding-inline: 5rem 2.5rem;
 	}
 }
 
 /* Wide screens: more breathing room between the sidebar card and the content. */
 @media (min-width: 72rem) {
 	.content-panel {
-		padding-inline-start: 5rem;
+		padding-inline-start: 10rem;
 	}
 	:root[data-has-toc] .main-pane {
-		flex-basis: calc(var(--sl-content-width) + 7.5rem) !important;
+		flex-basis: calc(var(--sl-content-width) + 12.5rem) !important;
 	}
 }
 

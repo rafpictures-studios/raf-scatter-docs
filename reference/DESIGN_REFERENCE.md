@@ -83,9 +83,9 @@ One radius system, applied everywhere:
 ## 1.5 Layout
 
 - **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
-- **Content column:** every page starts at the same left edge: sidebar + 3.5 rem gap (5 rem from 72 rem wide). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
+- **Content column:** every page starts at the same left edge: sidebar + 5 rem gap (10 rem from 72 rem wide). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
-- **Home:** hero → three-cell bento → key features in two grouped columns → closing call to action. Each section uses a different layout family.
+- **Home:** hero â†’ three-cell bento â†’ key features in two grouped columns â†’ closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
 
 ## 1.6 Components
@@ -113,16 +113,16 @@ One radius system, applied everywhere:
 
 ## 1.8 Writing on the page (visible text)
 
-- **No em dashes (—) or en dashes (–).** Use a period, comma, colon or parentheses. Ranges use a hyphen (64-256 px).
-- The middle dot (·) at most once per line.
+- **No em dashes (â€”) or en dashes (â€“).** Use a period, comma, colon or parentheses. Ranges use a hyphen (64-256 px).
+- The middle dot (Â·) at most once per line.
 - No section numbering ("01 / 02"), no version stamps outside the changelog, no decorative status dots.
-- Plain, concrete words. UI names in bold exactly as in Blender (WEBSITE_GUIDE §B3).
+- Plain, concrete words. UI names in bold exactly as in Blender (WEBSITE_GUIDE Â§B3).
 
 ---
 
 # PART 2: Original study of "Systematic" (inspiration only)
 
-Studied on 2026-10-12 in the browser (desktop 1440×900 and mobile 375×812, dark and light theme). Values were read from the live CSS. Items marked *(superseded)* were changed in Part 1.
+Studied on 2026-10-12 in the browser (desktop 1440Ã—900 and mobile 375Ã—812, dark and light theme). Values were read from the live CSS. Items marked *(superseded)* were changed in Part 1.
 
 ## 2.1 Overall character
 - Minimal, monochrome "design-system documentation" look. Almost no colour; hierarchy comes from greys, size and weight.
@@ -149,21 +149,21 @@ Accent / status palette: info `#2245ae` / `#4d77f6`, success `#13542f` / `#6fcf9
 
 ## 2.3 Typography (as found)
 - Inter Display for headings, nav and lead text; Inter for body, buttons and small UI. *(superseded: Geist, see 1.3)*
-- Scale: hero H1 64/70 px 600 −0.04em; section H2 32 px 500; page title ~48 px 600; lead 24 px 500; sidebar nav 18 px 500; body 14/24 px; buttons 13 px 600; badges ~10-11 px UPPERCASE with wide tracking. *(superseded: uppercase badges removed, see 1.3)*
+- Scale: hero H1 64/70 px 600 âˆ’0.04em; section H2 32 px 500; page title ~48 px 600; lead 24 px 500; sidebar nav 18 px 500; body 14/24 px; buttons 13 px 600; badges ~10-11 px UPPERCASE with wide tracking. *(superseded: uppercase badges removed, see 1.3)*
 
 ## 2.4 Layout (as found)
 - **Desktop:** fixed left sidebar (~300 px, inset ~8 px, radius ~10 px). Top: logo tile + product name. Middle: primary nav. Bottom: secondary links, then a Search field and a theme toggle side by side. *(kept)*
 - Content column centred, max width ~540 px. *(changed: 672 px, for tables)*
-- **Home:** small pill badge → two-line hero H1 → lead → 3-column card strip → article cards with UPPERCASE badges → bordered CTA box. *(superseded: see 1.5 and 1.6)*
+- **Home:** small pill badge â†’ two-line hero H1 â†’ lead â†’ 3-column card strip â†’ article cards with UPPERCASE badges â†’ bordered CTA box. *(superseded: see 1.5 and 1.6)*
 - **Section page:** big title left, lead right, then a grid of tiles: black image well with a centred white line icon, caption under it. *(kept as icon tiles)*
-- **Article page:** "← Go back" button, H1, lead, large black hero image well, body text, H2 sections.
+- **Article page:** "â† Go back" button, H1, lead, large black hero image well, body text, H2 sections.
 - **Mobile:** sidebar becomes a top bar card with a two-line hamburger and "MENU" label. *(kept, label now sentence case)*
 
 ## 2.5 Components (as found)
 - Cards: `#000` or `#1a1a1a`, 1 px `#2e2e2e` border (as `box-shadow: 0 0 0 1px`), radius 8-10 px.
 - Buttons: dark pill, 1 px border, radius 8 px, 13 px semibold; floating "Get template" button with layered shadow and inner glow.
 - Pills / badges: radius 40 px, uppercase small text. *(superseded)*
-- Nav: grey by default; hover = rounded background + small right shift; active = white with a `›` chevron. *(kept; active uses the accent)*
+- Nav: grey by default; hover = rounded background + small right shift; active = white with a `â€º` chevron. *(kept; active uses the accent)*
 
 ## 2.6 Motion (as found)
 - Page load: headline lines fade in with a blur/rise, staggered. *(changed: blur dropped, home hero only)*
