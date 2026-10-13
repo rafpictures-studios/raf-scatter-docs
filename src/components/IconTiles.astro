@@ -1,0 +1,111 @@
+---
+/**
+ * Grid of tiles: black image well with a centred add-on icon, caption underneath
+ * (DESIGN_REFERENCE §4 "Section page"). Tiles without an icon show a labelled gap.
+ */
+import { Image } from 'astro:assets';
+import { icons, type IconName } from '../data/icons';
+
+interface Tile {
+	icon?: IconName;
+	title: string;
+	note?: string;
+	href?: string;
+}
+
+interface Props {
+	items: Tile[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="tiles not-content" data-pagefind-ignore>
+	{
+		items.map((item) => {
+			const Tag = item.href ? 'a' : 'div';
+			return (
+				<li>
+					<Tag class="tile" href={item.href}>
+						<span class="well">
+							{item.icon ? (
+								<Image src={icons[item.icon]} alt="" width={64} height={64} />
+							) : (
+								<span class="missing">Icon to come</span>
+							)}
+						</span>
+						<span class="title">{item.title}</span>
+						{item.note && <span class="note">{item.note}</span>}
+					</Tag>
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style>
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.25rem 0.875rem;
+		margin-block: 1.75rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tile {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.well {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 4 / 3;
+		margin-bottom: 0.4rem;
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-well);
+		box-shadow: 0 0 0 1px var(--rs-line);
+		transition: box-shadow 150ms var(--rs-ease);
+	}
+
+	.well img {
+		width: 3rem;
+		height: 3rem;
+		transition: transform 200ms var(--rs-ease);
+	}
+
+	a.tile:hover .well {
+		box-shadow: 0 0 0 1px var(--rs-line-strong);
+	}
+
+	a.tile:hover .well img {
+		transform: scale(1.06);
+	}
+
+	.missing {
+		color: #7a7a7a;
+		font-size: 0.8125rem;
+	}
+
+	.title {
+		font-family: var(--rs-font-display);
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--rs-text);
+	}
+
+	.note {
+		color: var(--rs-text-2);
+		font-size: 0.8125rem;
+	}
+
+	@media (min-width: 40rem) {
+		.tiles {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

@@ -1,0 +1,21 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.production
+
+# misc
+.DS_Store
+.vercel
+
+# local only
+.claude/
+START_PROMPT.md

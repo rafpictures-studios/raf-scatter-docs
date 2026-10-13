@@ -1,0 +1,36 @@
+---
+title: Procedural Mode
+description: Distribute points automatically over the whole ground with Density, Distance Min and Seed.
+lead: Let RAF Scatter distribute points automatically over the whole ground, then shape the result with masks. For Procedural systems.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Screenshot name="procedural-instances" />
+
+## Distribution
+
+| Setting | What it does |
+|---|---|
+| **Density** | Points per area. |
+| **Distance Min** | Minimum spacing between points. |
+| **Seed** | With random seed button. |
+
+## Instances
+
+Click **Use Instances**, then:
+
+- **Open Library**
+- **Object / Collection**
+- **Align Surface**
+- **Scale Min / Scale Max**
+- **Random Rotation**
+- **Translation**
+- **Local Space**
+- **Edge Falloff / Falloff**: when effectors exist.
+
+More in [Instances & Scatter Library](/guide/instances-library/).
+
+## Shape it with effectors
+
+Open *Effectors*, click **+** and add a mask. All five effectors work in Procedural systems, and **Slope Mask** and **Vertex Mask** work **only** here. See [Effectors](/guide/effectors/).

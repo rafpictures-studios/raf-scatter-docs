@@ -1,0 +1,36 @@
+---
+title: Installing a Pack
+description: Install a .rafpack biome pack and manage installed packs.
+lead: A biome pack is one file that contains biomes <strong>and everything they need</strong>. The person who installs it does not need your asset library.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+A pack carries the instance meshes, materials and textures (packed), plus Texture Mask images.
+
+## Install a pack
+
+<Steps>
+
+1. Open **Preferences > RAF Scatter > Biome Library > Install Pack…**
+
+2. Choose a `.rafpack` file, or the `.zip` you downloaded, if it contains one `.rafpack`.
+
+3. The **RAF Biome Installer** panel on the right shows the pack name, version, author, number of biomes and size, and warns if an older version will be replaced.
+
+4. Keep **Add pack assets to Asset Browser** on if you also want to drag the pack's assets from the Asset Browser.
+
+5. Click **Install Pack**. Its biomes appear under **Imported**.
+
+</Steps>
+
+<Screenshot name="install-pack-installer" />
+
+## Installed Packs
+
+**Installed Packs** lists every pack in one row: name · version · author · biome count, with **Open Folder** and **Uninstall**. Uninstall removes the pack, its biomes and its asset library entry.
+
+<Screenshot name="prefs-installed-packs" />
+
+Load the installed biomes from the [biome browser](/biomes/#biome-browser) (**Imported**).

@@ -1,0 +1,83 @@
+---
+/**
+ * Home hero: one eyebrow, headline, one short line of subtext, two actions, then the hero media.
+ * Left-aligned, single-colour headline. The entrance stagger orders the first read.
+ */
+import DownloadButton from '../DownloadButton.astro';
+import Icon from '../Icon.astro';
+import Screenshot from '../Screenshot.astro';
+import { product } from '../../data/product';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const title = data.hero?.title ?? data.title;
+const tagline = data.hero?.tagline;
+---
+
+<div class="hero not-content">
+	<p class="eyebrow rs-reveal"><span class="free">Free</span> add-on by {product.author}</p>
+	<h1 id="_top" class="rs-reveal" style="--i: 1">{title}</h1>
+	{tagline && <p class="lead rs-reveal" style="--i: 2" set:html={tagline} />}
+	<div class="actions rs-reveal" style="--i: 3">
+		<DownloadButton />
+		<a class="rs-btn" href="/getting-started/quick-start/">
+			Quick Start
+			<Icon name="arrow-right" size="1rem" />
+		</a>
+	</div>
+	<div class="media rs-reveal" style="--i: 4">
+		<Screenshot name="painting-session" />
+	</div>
+</div>
+
+<style>
+	.hero {
+		padding-top: 1rem;
+	}
+
+	.eyebrow {
+		color: var(--rs-text-2);
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+
+	.free {
+		color: var(--rs-accent-text);
+		font-weight: 600;
+	}
+
+	h1 {
+		max-width: 13em;
+		margin-top: 1rem;
+		font-family: var(--rs-font-display);
+		font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+		font-weight: 600;
+		line-height: 1.04;
+		letter-spacing: -0.04em;
+		color: var(--rs-text);
+		text-wrap: balance;
+	}
+
+	.lead {
+		max-width: 36rem;
+		margin-top: 1.25rem;
+		font-size: 1.125rem;
+		line-height: 1.55;
+		color: var(--rs-text-2);
+		text-wrap: pretty;
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.625rem;
+		margin-top: 2rem;
+	}
+
+	.media {
+		margin-top: 3rem;
+	}
+
+	.media :global(.shot) {
+		margin: 0;
+	}
+</style>

@@ -1,0 +1,101 @@
+---
+/**
+ * Sun / moon toggle (Phosphor icons). First visit follows the OS (Starlight's ThemeProvider);
+ * a click stores the choice under the same `starlight-theme` key Starlight uses.
+ */
+import Icon from '../Icon.astro';
+---
+
+<rs-theme-toggle>
+	<button type="button" class="toggle" aria-label="Switch between dark and light theme">
+		<Icon name="moon" class="moon" />
+		<Icon name="sun" class="sun" />
+	</button>
+</rs-theme-toggle>
+
+<script>
+	const storageKey = 'starlight-theme';
+
+	const store = (theme: string) => {
+		try {
+			localStorage.setItem(storageKey, theme);
+		} catch {}
+	};
+	const stored = () => {
+		try {
+			return localStorage.getItem(storageKey);
+		} catch {
+			return null;
+		}
+	};
+
+	// Follow OS changes until the visitor picks a theme.
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+		if (!stored()) document.documentElement.dataset.theme = e.matches ? 'light' : 'dark';
+	});
+
+	class RsThemeToggle extends HTMLElement {
+		constructor() {
+			super();
+			this.querySelector('button')?.addEventListener('click', () => {
+				const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+				document.documentElement.dataset.theme = next;
+				store(next);
+			});
+		}
+	}
+	customElements.define('rs-theme-toggle', RsThemeToggle);
+</script>
+
+<style>
+	rs-theme-toggle {
+		display: contents;
+	}
+
+	.toggle {
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 0;
+		border-radius: var(--rs-radius-sm);
+		background-color: transparent;
+		color: var(--rs-text-2);
+		cursor: pointer;
+		transition:
+			background-color 150ms var(--rs-ease),
+			color 150ms var(--rs-ease);
+	}
+
+	.toggle:hover {
+		background-color: var(--rs-hover);
+		color: var(--rs-text);
+	}
+
+	.toggle:active {
+		transform: translateY(1px);
+	}
+
+	/* Show the icon of the theme you would switch to. */
+	.toggle :global(.sun) {
+		display: none;
+	}
+	:global([data-theme='dark']) .toggle :global(.sun) {
+		display: inline-flex;
+	}
+	:global([data-theme='dark']) .toggle :global(.moon) {
+		display: none;
+	}
+
+	@media (min-width: 50rem) {
+		:global([data-has-sidebar]) .toggle {
+			width: 2.5rem;
+			height: 2.5rem;
+			background-color: var(--rs-hover);
+		}
+		:global([data-has-sidebar]) .toggle:hover {
+			background-color: var(--rs-line-strong);
+		}
+	}
+</style>

@@ -1,0 +1,47 @@
+---
+/** Page title + optional lead paragraph (frontmatter `lead`). Static: readers move between docs pages often. */
+const { title, lead } = Astro.locals.starlightRoute.entry.data;
+---
+
+<div class="page-head">
+	<h1 id="_top">{title}</h1>
+	{lead && <p class="lead" set:html={lead} />}
+</div>
+
+<style>
+	.page-head {
+		padding-bottom: 0.5rem;
+	}
+
+	h1 {
+		margin-top: 1rem;
+		font-family: var(--rs-font-display);
+		font-size: var(--sl-text-h1);
+		font-weight: 600;
+		line-height: 1.1;
+		letter-spacing: -0.035em;
+		color: var(--rs-text);
+	}
+
+	.lead {
+		max-width: 38rem;
+		margin-top: 1rem;
+		font-family: var(--rs-font-display);
+		font-size: 1.1875rem;
+		font-weight: 400;
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+		color: var(--rs-text-2);
+	}
+
+	.lead :global(strong) {
+		color: var(--rs-text);
+		font-weight: 500;
+	}
+
+	@media (min-width: 50em) {
+		.lead {
+			font-size: 1.3125rem;
+		}
+	}
+</style>

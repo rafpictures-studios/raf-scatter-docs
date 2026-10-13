@@ -1,0 +1,135 @@
+---
+/**
+ * Layout frame (DESIGN_REFERENCE §4).
+ * Desktop: floating sidebar card inset from the window edge; the header (search + theme toggle)
+ * sits at the bottom of that card. Mobile: the header becomes a top bar card with a MENU button.
+ */
+import MobileMenuToggle from 'virtual:starlight/components/MobileMenuToggle';
+
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="page sl-flex">
+	<header class="header"><slot name="header" /></header>
+	{
+		hasSidebar && (
+			<nav class="sidebar print:hidden" aria-label={Astro.locals.t('sidebarNav.accessibleLabel')}>
+				<MobileMenuToggle />
+				<script>
+					// Same behaviour as Starlight's default frame: the mobile menu is a popover,
+					// enhanced with focus trapping while it is open.
+					class StarlightSidebarPane extends HTMLElement {
+						constructor() {
+							super();
+							const desktopMediaQuery = matchMedia('(min-width: 50em)');
+							const resetPopoverAttribute = () => {
+								this.popover = desktopMediaQuery.matches ? null : 'auto';
+							};
+							resetPopoverAttribute();
+							desktopMediaQuery.addEventListener('change', () => resetPopoverAttribute());
+							this.addEventListener('toggle', ({ newState }) => this.trapFocus(newState === 'open'));
+						}
+						trapFocus(shouldTrap: boolean) {
+							document.querySelectorAll<HTMLElement>('.main-frame, .sl-skip-link').forEach((el) => {
+								el.toggleAttribute('inert', shouldTrap);
+							});
+						}
+					}
+					customElements.define('sl-sidebar-pane', StarlightSidebarPane);
+				</script>
+				<sl-sidebar-pane popover="" id="starlight__sidebar" class="sidebar-pane">
+					<div class="sidebar-content sl-flex">
+						<slot name="sidebar" />
+					</div>
+				</sl-sidebar-pane>
+			</nav>
+		)
+	}
+	<div class="main-frame"><slot /></div>
+</div>
+
+<style>
+	.page {
+		flex-direction: column;
+		min-height: 100vh;
+	}
+
+	/* ---- Mobile: top bar card ---- */
+	.header {
+		z-index: var(--sl-z-index-navbar);
+		position: fixed;
+		inset-block-start: var(--rs-gutter);
+		inset-inline: var(--rs-gutter);
+		height: calc(var(--sl-nav-height) - var(--rs-gutter));
+		padding: 0 0.5rem 0 0.75rem;
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-surface);
+		box-shadow: 0 0 0 1px var(--rs-line);
+	}
+
+	:global([data-has-sidebar]) .header {
+		padding-inline-end: calc(5.75rem + var(--rs-gutter));
+	}
+
+	.sidebar-pane {
+		border: unset;
+		padding: unset;
+		height: unset;
+		width: unset;
+		color: unset;
+
+		position: fixed;
+		z-index: var(--sl-z-index-menu);
+		inset: calc(var(--sl-nav-height) + var(--rs-gutter)) var(--rs-gutter) var(--rs-gutter);
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-surface);
+		box-shadow:
+			0 0 0 1px var(--rs-line),
+			var(--rs-shadow-float);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		scrollbar-width: thin;
+		scrollbar-color: var(--rs-line-strong) transparent;
+	}
+
+	.sidebar-content {
+		min-height: max-content;
+		padding: 1rem 0.75rem 1.5rem;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.main-frame {
+		padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + var(--rs-gutter));
+		padding-inline-start: var(--sl-content-inline-start);
+	}
+
+	/* ---- Desktop: floating sidebar card, header docked at its bottom ---- */
+	@media (min-width: 50rem) {
+		:global([data-has-sidebar]) .header {
+			inset-block: auto var(--rs-gutter);
+			inset-inline: var(--rs-gutter) auto;
+			width: var(--sl-sidebar-width);
+			height: auto;
+			padding: 0.75rem 0.75rem 0.875rem;
+			border-radius: 0 0 var(--rs-radius) var(--rs-radius);
+			box-shadow: none;
+			background: linear-gradient(to bottom, transparent, var(--rs-surface) 1rem);
+		}
+
+		.sidebar-pane {
+			display: block;
+			inset: var(--rs-gutter) auto var(--rs-gutter) var(--rs-gutter);
+			width: var(--sl-sidebar-width);
+			box-shadow: 0 0 0 1px var(--rs-line);
+		}
+
+		.sidebar-content {
+			padding: 1rem 0.75rem 7rem;
+		}
+
+		.main-frame {
+			padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+		}
+	}
+</style>

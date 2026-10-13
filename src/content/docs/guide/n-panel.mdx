@@ -1,0 +1,49 @@
+---
+title: The N-panel
+description: Every section of the RAF Scatter tab in the 3D Viewport sidebar, top to bottom.
+lead: Everything lives in one tab. Press <kbd>N</kbd> in the 3D Viewport and open <strong>RAF Scatter</strong>. The sections, top to bottom.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Screenshot name="npanel-overview" />
+
+## Target Ground
+
+- Ground drop-down, **select** (selects the ground in the viewport), **+** add ground (popup picker), **trash** remove ground.
+- **Add Selected as Ground** uses the active mesh.
+
+:::note
+Removing a ground also removes every scatter system and effector built on it (you are asked to confirm). The ground mesh itself and your assets are never deleted.
+:::
+
+## Scatter System
+
+- List of the systems of the active ground. Click to select; double-click to rename.
+- Eye / camera icons: viewport / render visibility. **Alt-click** an icon to **isolate** that system (hide all others); Alt-click again to show all.
+- Side column: **+** Add (Paint / Procedural), **−** Remove, **Duplicate**, then **Biomes** (opens the [biome browser](/biomes/#biome-browser)) and **Biome Settings** (opens the add-on preferences).
+- A new system is placed in the same collection as its ground.
+
+## Paint Mode
+
+For Paint systems.
+
+- **Start Painting** enters the painting session on that system's curve. The button turns red and reads **Stop Painting** while you paint. → [Paint Mode](/guide/paint-mode/)
+- **Use Instances** adds instancing, with **Open Library**, the **Object / Collection** switch and the instance settings. → [Instances & Scatter Library](/guide/instances-library/)
+
+## Procedural Mode
+
+For Procedural systems: **Density**, **Distance Min**, **Seed**, then **Use Instances** and its settings. → [Procedural Mode](/guide/procedural-mode/)
+
+## Effectors
+
+Collapsed by default. A list of the masks of the active system plus their settings.
+
+- Side column: **+** Add effector, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
+- **Selecting:** click selects one; **Shift-click** or **Ctrl-click** adds/removes from the selection (like the Outliner). Unselected rows are dimmed while several are selected. Double-click renames.
+- **Copy Selected / Paste:** copy one or more effectors (with all values) and paste them on top of another system's stack, also across systems. Slope and Vertex masks are skipped when pasting into a Paint system.
+- Eye / camera icons toggle the effector; **Alt-click** isolates it.
+
+<Screenshot name="effectors-copy-paste" />
+
+Every effector and its settings: [Effectors](/guide/effectors/).

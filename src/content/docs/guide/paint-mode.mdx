@@ -1,0 +1,61 @@
+---
+title: Paint Mode
+description: Paint scatter by hand on the ground with the five scatter brushes, shortcuts and the brush pie.
+lead: Paint the scatter by hand with brushes, directly on the ground. For Paint systems.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import IconTiles from '../../../components/IconTiles.astro';
+
+## Painting session
+
+Click **Start Painting**. The button turns red and reads **Stop Painting** while you paint. RAF Scatter switches the curve into Curves sculpt mode and prepares the viewport:
+
+- The left toolbar shows only the five **scatter brushes**.
+- A **flat ring cursor** follows the ground under the mouse (it stays flat on uneven terrain).
+- A small **HUD** at the bottom left shows the active brush and its shortcuts.
+
+<Screenshot name="painting-session" />
+
+End the session with **Stop Painting**, <kbd>Tab</kbd>, the brush pie's **Exit**, switching to another system, or adding a new system. Everything returns to Blender's defaults.
+
+## Brushes
+
+<IconTiles
+	items={[
+		{ title: 'Add' },
+		{ icon: 'brush-density', title: 'Density' },
+		{ icon: 'brush-grow', title: 'Grow' },
+		{ icon: 'brush-delete', title: 'Delete' },
+		{ icon: 'brush-slide', title: 'Slide' },
+	]}
+/>
+
+| Brush | What it does |
+|---|---|
+| **Add** | Place new points on the ground. |
+| **Density** | Add or remove points to reach a local density. |
+| **Grow** | Grow points within the brush. |
+| **Delete** | Remove points within the brush. |
+| **Slide** | Slide points along the ground. |
+
+Changing brush always selects all points first, so the brush acts on everything.
+
+## Shortcuts while painting
+
+| Key | Action |
+|---|---|
+| <kbd>F</kbd> | Brush size |
+| <kbd>Shift</kbd>+<kbd>F</kbd> | Brush strength (Add, Density, Grow, Slide) |
+| <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> | Brush pie (all five brushes + Exit) |
+| <kbd>Tab</kbd> | Leave painting (to Object Mode) |
+
+<Screenshot name="brush-pie" />
+
+## Paint curves are protected
+
+A Paint system's curve **cannot enter Edit Mode**. Its points are edited only through **Start Painting**. <kbd>Tab</kbd> on that curve shows a warning; choosing Edit Mode from the mode menu sends it straight back to Object Mode with a message. Your own curves, meshes and Procedural systems keep Blender's normal Edit Mode.
+
+:::tip[Instances]
+To choose what is placed on the painted points, click **Use Instances**. See [Instances & Scatter Library](/guide/instances-library/).
+:::

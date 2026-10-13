@@ -1,0 +1,112 @@
+---
+/**
+ * Author screenshot from reference/screenshots/<name>.<ext>, or a clearly labelled placeholder
+ * (WEBSITE_GUIDE §B2) when the file does not exist yet.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { screenshots, type ShotName } from '../data/screenshots';
+
+interface Props {
+	name: ShotName;
+	caption?: string;
+}
+
+const { name, caption } = Astro.props;
+const spec = screenshots[name];
+if (!spec) throw new Error(`Unknown screenshot "${name}". Add it to src/data/screenshots.ts.`);
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+	'/reference/screenshots/*.{png,jpg,jpeg,webp,avif,gif}',
+	{ eager: true }
+);
+const videos = import.meta.glob<string>('/reference/screenshots/*.{mp4,webm}', {
+	eager: true,
+	query: '?url',
+	import: 'default',
+});
+
+const baseName = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '');
+const imagePath = Object.keys(images).find((p) => baseName(p) === name);
+const videoPath = Object.keys(videos).find((p) => baseName(p) === name);
+const image = imagePath ? images[imagePath].default : undefined;
+const video = videoPath ? videos[videoPath] : undefined;
+const isGif = imagePath?.toLowerCase().endsWith('.gif');
+const expected = `reference/screenshots/${name}.${spec.format ? spec.format.split(' / ')[0] : 'png'}`;
+---
+
+<figure class="shot not-content" data-pagefind-ignore>
+	{
+		video ? (
+			<video class="media" src={video} autoplay loop muted playsinline aria-label={spec.alt} />
+		) : image && isGif ? (
+			<img class="media" src={image.src} width={image.width} height={image.height} alt={spec.alt} loading="lazy" />
+		) : image ? (
+			<Image class="media" src={image} alt={spec.alt} widths={[720, 1080, 1440]} sizes="(min-width: 72rem) 42rem, 100vw" />
+		) : (
+			<div class="placeholder" role="img" aria-label={`Screenshot placeholder: ${spec.description}`}>
+				<span class="tag">Screenshot placeholder</span>
+				<span class="what">{spec.description}</span>
+				<code class="file">{expected}{spec.format && ` (${spec.format})`}</code>
+			</div>
+		)
+	}
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.shot {
+		margin-block: 1.75rem;
+	}
+
+	.media,
+	.placeholder {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-well);
+		box-shadow: 0 0 0 1px var(--rs-line);
+	}
+
+	/* Placeholder: quiet, left-aligned caption in the corner of an empty well. */
+	.placeholder {
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		align-items: flex-start;
+		gap: 0.35rem;
+		aspect-ratio: 16 / 9;
+		padding: 1.25rem;
+		background-image: repeating-linear-gradient(
+			-45deg,
+			transparent 0 14px,
+			#ffffff05 14px 15px
+		);
+	}
+
+	.tag {
+		color: #8a8a8a;
+		font-size: 0.8125rem;
+		font-weight: 500;
+	}
+
+	.what {
+		max-width: 32rem;
+		color: #e0e0e0;
+		font-size: 0.9375rem;
+		line-height: 1.45;
+	}
+
+	.file {
+		color: #6e6e6e;
+		font-size: 0.75rem;
+		overflow-wrap: anywhere;
+	}
+
+	figcaption {
+		margin-top: 0.6rem;
+		color: var(--rs-text-2);
+		font-size: 0.8125rem;
+	}
+</style>

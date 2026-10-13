@@ -1,0 +1,40 @@
+---
+/** Sidebar card: logo on top (desktop), the B1 navigation, and a small credit line. */
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import { product } from '../../data/product';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<div class="brand">
+	<SiteTitle />
+</div>
+
+<SidebarPersister>
+	<SidebarSublist sublist={sidebar} />
+</SidebarPersister>
+
+<p class="credit">Free add-on by {product.author}, {product.studio}</p>
+
+<style>
+	.brand {
+		display: none;
+		padding: 0.25rem 0.5rem 1rem;
+	}
+
+	.credit {
+		margin-top: auto;
+		padding: 1rem 0.75rem 0;
+		color: var(--rs-text-muted);
+		font-size: 0.75rem;
+		line-height: 1.5;
+	}
+
+	@media (min-width: 50rem) {
+		.brand {
+			display: block;
+		}
+	}
+</style>

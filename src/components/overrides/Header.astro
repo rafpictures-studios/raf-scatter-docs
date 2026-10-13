@@ -1,0 +1,91 @@
+---
+/**
+ * Mobile: logo + name on the left, search and theme toggle on the right (MENU button is fixed next to it).
+ * Desktop: rendered at the bottom of the sidebar card: search field + theme toggle side by side.
+ */
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+---
+
+<div class="rs-header">
+	<div class="title-wrapper">
+		<SiteTitle />
+	</div>
+	<div class="actions print:hidden">
+		<Search />
+		<ThemeSelect />
+	</div>
+</div>
+
+<style>
+	.rs-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		height: 100%;
+	}
+
+	.title-wrapper {
+		min-width: 0;
+		overflow: clip;
+		padding: 0.25rem;
+		margin: -0.25rem;
+	}
+
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+	}
+
+	.actions :global(button[data-open-modal]) {
+		width: 2.25rem;
+		height: 2.25rem;
+		justify-content: center;
+		border-radius: var(--rs-radius-sm);
+		color: var(--rs-text-2);
+		font-size: 1.125rem;
+		transition:
+			background-color 100ms var(--rs-ease),
+			color 100ms var(--rs-ease);
+	}
+	.actions :global(button[data-open-modal]:hover) {
+		background-color: var(--rs-hover);
+		color: var(--rs-text);
+	}
+
+	@media (min-width: 50rem) {
+		:global([data-has-sidebar]) .title-wrapper {
+			display: none;
+		}
+		:global([data-has-sidebar]) .actions {
+			width: 100%;
+			gap: 0.5rem;
+		}
+		.actions :global(button[data-open-modal]) {
+			flex: 1;
+			width: auto;
+			max-width: none;
+			height: 2.5rem;
+			justify-content: flex-start;
+			padding-inline: 0.75rem 0.5rem;
+			border: 0;
+			background-color: var(--rs-hover);
+			color: var(--rs-text-2);
+			font-size: var(--sl-text-sm);
+		}
+		.actions :global(button[data-open-modal]:hover) {
+			background-color: var(--rs-line-strong);
+		}
+		.actions :global(button[data-open-modal] > kbd) {
+			background-color: var(--rs-surface);
+			color: var(--rs-text-2);
+		}
+		:global(:root:not([data-has-sidebar])) .actions :global(button[data-open-modal]) {
+			width: 16rem;
+			flex: none;
+		}
+	}
+</style>

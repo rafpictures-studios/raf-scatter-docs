@@ -1,0 +1,35 @@
+---
+title: Preferences & File Locations
+description: Every section of the RAF Scatter preferences, and where biomes and packs are stored on disk.
+lead: Open <strong>Edit > Preferences > Add-ons > RAF Scatter</strong>, or click <strong>Biome Settings</strong> in the N-panel.
+---
+
+import Screenshot from '../../components/Screenshot.astro';
+
+## Preferences reference
+
+| Section | Contents |
+|---|---|
+| **Scatter Library** | Default asset library for **Open Library**. |
+| **Biome Library** | **Install Pack…**, **Export Pack…**, **My Biomes / Imported**, List / Thumbnails + Size, biome list or grid, Rename / Delete / Open Folder, details with Set Preview. |
+| **Installed Packs** | One row per pack with Open Folder and Uninstall. |
+| **Links** | Website, Instagram, YouTube (collapsed by default). |
+
+<Screenshot name="prefs-biome-library-list" />
+
+<Screenshot name="prefs-installed-packs" />
+
+More: [Managing biomes](/biomes/#managing-biomes-preferences) · [Installing a Pack](/biome-packs/installing/) · [Creating a Pack](/biome-packs/creating/).
+
+## Where files are stored
+
+| What | Location (Windows example) |
+|---|---|
+| Saved biomes | `%APPDATA%\Blender Foundation\Blender\<version>\scripts\presets\raf_scatter\biomes\` |
+| Installed packs | `%APPDATA%\Blender Foundation\Blender\<version>\scripts\presets\raf_scatter\packs\<pack name>\` |
+
+On macOS / Linux the same folders are under Blender's user config folder (`~/Library/Application Support/Blender/<version>/…` or `~/.config/blender/<version>/…`). **Open Folder** in the preferences opens them.
+
+:::tip[Upgrading Blender]
+When you upgrade Blender and copy your previous settings, biomes and packs come along.
+:::

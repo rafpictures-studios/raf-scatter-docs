@@ -1,0 +1,48 @@
+---
+title: Biomes
+description: Save every scatter system of a ground as one preset and load it onto any other ground.
+lead: 'A biome stores <strong>all scatter systems of one ground</strong>: their type, distribution values, instances, effectors, seeds and visibility.'
+---
+
+import Screenshot from '../../components/Screenshot.astro';
+
+:::note[Painted points are not stored]
+Paint systems load with their settings and an empty canvas, so you can paint them for the new ground.
+:::
+
+## Biome browser
+
+Click the **Biomes** button in the *Scatter System* side column.
+
+- **Save Biome Preset**: enter a name; an existing name is overwritten.
+- **My Biomes / Imported** drop-down: your own biomes or biomes from installed packs.
+- Click the preview to pick a biome; its info (pack, system count, dates) shows below.
+- **Load Biome** adds its systems on top of the active ground. One load is one undo step.
+
+<Screenshot name="biome-browser-my-biomes" />
+
+<Screenshot name="biome-browser-imported" />
+
+### How instances are found again
+
+- Assets from an asset library are re-imported from that library.
+- Assets from a pack come from the pack.
+- Other objects are matched by name in the scene.
+
+Anything that cannot be found is reported and left empty.
+
+## Managing biomes (Preferences)
+
+Open **Edit > Preferences > Add-ons > RAF Scatter > Biome Library**, or click the **Biome Settings** button in the N-panel.
+
+- **My Biomes / Imported** drop-down.
+- **List** or **Thumbnails** view (icons at the right); in Thumbnails a **Size** slider (64-256 px). Click a biome's name to select it.
+- My Biomes: **Rename**, **Delete**, **Open Folder**; **Set Preview** picks a .png/.jpg as the thumbnail.
+- Imported biomes are read-only (uninstall the pack instead).
+- Details: preview, system counts, created/modified dates, file location.
+
+<Screenshot name="prefs-biome-library-list" />
+
+<Screenshot name="prefs-biome-library-thumbnails" />
+
+To share biomes with their assets, export them as a [Biome Pack](/biome-packs/creating/).

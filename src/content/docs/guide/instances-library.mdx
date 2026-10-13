@@ -1,0 +1,49 @@
+---
+title: Instances & Scatter Library
+description: Choose the object or collection to scatter, set random scale, rotation and offset, and import assets from the Asset Browser.
+lead: Instances are the object or collection that is placed on every point.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Use Instances
+
+Click **Use Instances**, then pick an **Object** or switch to **Collection**. Or click **Open Library** to import an asset from the Asset Browser (see [Scatter Library](#scatter-library-asset-browser) below).
+
+When you pick an instance, a system with an automatic name (`paintScatter_01`, `proceduralScatter_01`) is renamed to `<instance name>_scatter`, unless you typed your own name, which is never overwritten.
+
+## Instance settings
+
+<Tabs>
+<TabItem label="Paint systems">
+
+- **Open Library**: import an asset from the Asset Browser.
+- **Object / Collection** switch and picker.
+- **Seed** (with random seed button), **Scale Min / Scale Max**, **Random Rotation**, **Translation**, **Local Space**.
+- **Edge Falloff / Falloff**: shown when the system has effectors.
+
+</TabItem>
+<TabItem label="Procedural systems">
+
+- **Open Library**, **Object / Collection**, **Align Surface**, **Scale Min / Scale Max**, **Random Rotation**, **Translation**, **Local Space**.
+- **Edge Falloff / Falloff**: when effectors exist.
+
+</TabItem>
+</Tabs>
+
+## Seeds
+
+Every **Seed** value in the panel has a dice button that rolls a new random seed. New systems, instances and effectors start with a random seed so two of them never look identical.
+
+## Scatter Library (Asset Browser)
+
+**Open Library** opens Blender's Asset Browser filtered to objects and collections.
+
+- Select one asset and click **Import Selected Asset** in the RAF Scatter side panel to use it as the system's instance.
+- Select several to import them as one collection (you are asked for a name).
+- Imported assets go into a hidden **SCATTER** collection and are reused when imported again.
+
+### Choosing the library
+
+- Set which library opens by default in **Preferences > RAF Scatter > Scatter Library**.
+- Register your own libraries in **Preferences > File Paths > Asset Libraries**.

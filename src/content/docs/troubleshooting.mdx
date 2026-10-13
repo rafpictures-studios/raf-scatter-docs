@@ -1,0 +1,57 @@
+---
+title: Troubleshooting & FAQ
+description: Fixes for common RAF Scatter problems and answers to frequent questions.
+lead: Common problems, and answers to the questions people ask most.
+---
+
+## Troubleshooting
+
+### "Stop painting first"
+
+Some actions (like isolating systems) are blocked during a painting session. Click **Stop Painting**, then try again.
+
+### Start Painting does nothing
+
+The system's curve is hidden in the viewport. Unhide the system.
+
+### A loaded biome has empty instances
+
+The asset was neither in an asset library, a pack, nor the scene. Pick the instance again, or share the biome as a [pack](/biome-packs/creating/).
+
+### Slope / Vertex mask missing after loading or pasting into a Paint system
+
+Those two effectors work only in Procedural systems.
+
+### Edit Mode refused on a curve
+
+It is a Paint system's curve. Use **Start Painting**. See [Paint curves are protected](/guide/paint-mode/#paint-curves-are-protected).
+
+### Pack install says "not a RAF Scatter biome pack"
+
+The file has no `pack.json`. Make sure you chose the `.rafpack` (or a zip that contains exactly one).
+
+### Assets do not show in the Asset Browser after install
+
+The pack was installed without the Asset Browser option, or Blender's preferences were not saved (auto-save is on by default).
+
+## FAQ
+
+### Can I convert a Paint system to Procedural?
+
+No. The type is fixed at creation; add a new system instead.
+
+### Are painted points saved in a biome?
+
+No, only settings. Paint systems load empty so you can paint them for the new ground.
+
+### Does loading a biome replace my systems?
+
+No, it adds its systems on top of the active ground.
+
+### Can I edit a biome that came from a pack?
+
+Not in place. Load it, change it, and save it as your own biome.
+
+### Does a pack need the add-on?
+
+Yes, packs are installed and loaded with RAF Scatter.

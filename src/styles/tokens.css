@@ -1,0 +1,152 @@
+/*
+ * Colour + type tokens (reference/DESIGN_REFERENCE.md §2-3), mapped onto Starlight's variables.
+ * Accent = the violet of procedural.png, desaturated to sit with the greys (brand #aa81ff -> #a48be0);
+ * light-mode accent = the deep violet of texture_mask.png (#6f49bb).
+ * No pure #000 / #fff: off-black and off-white keep depth.
+ *
+ * Shape rule: containers (cards, wells, tables, callouts) 12px; controls and tags (buttons, inputs,
+ * nav items, badges) 8px; keycaps 4px. Nothing is pill-shaped.
+ *
+ * Unlayered on purpose: it must win over Starlight's `starlight.base` layer.
+ */
+
+:root {
+	/* Raw design tokens: dark (default) */
+	--rs-bg: #111111;
+	--rs-surface: #191919;
+	--rs-hover: #262626;
+	--rs-line: #2a2a2a;
+	--rs-line-strong: #3d3d3d;
+	--rs-text: #f2f2f2;
+	--rs-text-body: #bdbdbd;
+	--rs-text-2: #8a8a8a;
+	--rs-text-muted: #666666;
+	--rs-well: #0a0a0a;
+	--rs-accent: #a48be0;
+	--rs-accent-text: #bba8eb;
+	--rs-accent-tint: #a48be014;
+	--rs-shadow-float: 0 1px 2px #0a0a0a4d, 0 8px 24px #0a0a0a59;
+
+	--rs-info: #4d77f6;
+	--rs-success: #6fcf97;
+	--rs-warning: #e7ca62;
+	--rs-error: #eb5757;
+	--rs-warning-text: #e3c25a;
+	--rs-error-text: #f07a7a;
+
+	--rs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	--rs-radius: 12px;
+	--rs-radius-sm: 8px;
+	--rs-gutter: 0.5rem;
+
+	--rs-font-display: 'Geist Variable', 'Geist', var(--sl-font-system);
+
+	/* Starlight mapping: dark */
+	--sl-color-white: var(--rs-text);
+	--sl-color-gray-1: #e6e6e6;
+	--sl-color-gray-2: var(--rs-text-body);
+	--sl-color-gray-3: var(--rs-text-2);
+	--sl-color-gray-4: var(--rs-text-muted);
+	--sl-color-gray-5: var(--rs-line);
+	--sl-color-gray-6: var(--rs-surface);
+	--sl-color-black: var(--rs-bg);
+
+	--sl-hue-purple: 260;
+	--sl-color-accent-low: #261d3a;
+	--sl-color-accent: var(--rs-accent);
+	--sl-color-accent-high: var(--rs-accent-text);
+	--sl-color-text-accent: var(--rs-accent-text);
+
+	--sl-color-bg: var(--rs-bg);
+	--sl-color-bg-nav: var(--rs-surface);
+	--sl-color-bg-sidebar: var(--rs-surface);
+	--sl-color-bg-inline-code: var(--rs-hover);
+	--sl-color-hairline-light: var(--rs-line);
+	--sl-color-hairline: var(--rs-line);
+	--sl-color-hairline-shade: var(--rs-line);
+	--sl-color-backdrop-overlay: #000000a6;
+
+	--sl-font: 'Geist Variable', 'Geist';
+	--sl-font-mono: 'Geist Mono Variable', 'Geist Mono';
+
+	/* Type scale */
+	--sl-text-body: 0.9375rem;
+	--sl-line-height: 1.7;
+	--sl-line-height-headings: 1.15;
+	--sl-text-h1: clamp(2.25rem, 1.6rem + 2.2vw, 3rem);
+	--sl-text-h2: 1.5rem;
+	--sl-text-h3: 1.125rem;
+	--sl-text-h4: 1rem;
+	--sl-text-h5: 1rem;
+
+	/* Layout */
+	--sl-sidebar-width: 18.75rem;
+	--sl-content-width: 42rem;
+	--sl-nav-height: 4rem;
+}
+
+:root[data-theme='light'] {
+	--rs-bg: #fcfcfb;
+	--rs-surface: #f2f2f1;
+	--rs-hover: #e8e8e7;
+	--rs-line: #e4e4e3;
+	--rs-line-strong: #cdcdcc;
+	--rs-text: #141414;
+	--rs-text-body: #3b3b3b;
+	--rs-text-2: #6b6b6b;
+	--rs-text-muted: #8f8f8f;
+	--rs-well: #0f0f0f;
+	--rs-accent: #6f49bb;
+	--rs-accent-text: #5b36a6;
+	--rs-accent-tint: #6f49bb12;
+	--rs-shadow-float: 0 1px 2px #1414140f, 0 8px 24px #1414141a;
+
+	--rs-info: #2245ae;
+	--rs-success: #13542f;
+	--rs-warning: #5e4e14;
+	--rs-error: #662525;
+	--rs-warning-text: #7a5b00;
+	--rs-error-text: #a12d2d;
+
+	--sl-color-white: var(--rs-text);
+	--sl-color-gray-1: #222222;
+	--sl-color-gray-2: var(--rs-text-body);
+	--sl-color-gray-3: var(--rs-text-2);
+	--sl-color-gray-4: var(--rs-text-muted);
+	--sl-color-gray-5: var(--rs-line);
+	--sl-color-gray-6: var(--rs-surface);
+	--sl-color-gray-7: #f8f8f8;
+	--sl-color-black: var(--rs-bg);
+
+	--sl-color-accent-low: #efe8ff;
+	--sl-color-accent: var(--rs-accent);
+	--sl-color-accent-high: var(--rs-accent-text);
+	--sl-color-text-accent: var(--rs-accent-text);
+	--sl-color-text-invert: #fcfcfb;
+
+	--sl-color-bg-nav: var(--rs-surface);
+	--sl-color-bg-sidebar: var(--rs-surface);
+	--sl-color-bg-inline-code: var(--rs-surface);
+	--sl-color-hairline-light: var(--rs-line);
+	--sl-color-hairline: var(--rs-line);
+	--sl-color-hairline-shade: var(--rs-line);
+	--sl-color-backdrop-overlay: #1111114d;
+}
+
+@media (min-width: 50em) {
+	:root {
+		/* No top bar on desktop: the header lives at the bottom of the sidebar card. */
+		--sl-nav-height: 0rem;
+		--sl-text-h1: 3rem;
+		--sl-text-h2: 1.5rem;
+		--sl-text-h3: 1.125rem;
+		--sl-text-h4: 1rem;
+	}
+	:root[data-has-sidebar] {
+		--sl-content-inline-start: calc(var(--sl-sidebar-width) + 2 * var(--rs-gutter));
+	}
+	/* Home (hero page, no table of contents) gets a wider column for the media and bento. */
+	:root[data-has-hero] {
+		--sl-content-width: 56rem;
+	}
+}

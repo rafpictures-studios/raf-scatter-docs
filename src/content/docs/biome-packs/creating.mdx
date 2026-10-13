@@ -1,0 +1,30 @@
+---
+title: Creating a Pack
+description: Export your biomes and all their assets into one .rafpack file.
+lead: Export biomes plus all their meshes, materials and textures into one <code>.rafpack</code> file.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Steps>
+
+1. Save your biomes first ([biome browser](/biomes/#biome-browser) → **Save Biome Preset**), each with a preview (Preferences → **Set Preview**).
+
+2. Open **Preferences > RAF Scatter > Biome Library > Export Pack…**
+
+3. Fill in **Name**, **Author** (remembered), **Version**, tick the biomes to include, click **Export…**, and choose where to save the `.rafpack`.
+
+4. RAF Scatter collects every asset the biomes use (from all your asset-library files and from the open file) into one `assets.blend`, packs all textures, and writes the pack. This runs in a background Blender process; Blender waits a moment while it works. Your open file is not changed.
+
+5. Assets or images that could not be found are listed as "not included".
+
+</Steps>
+
+<Screenshot name="export-pack-dialog" />
+
+:::caution[Only include assets you have the right to share]
+Packs never contain file paths from your computer.
+:::
+
+What ends up inside the file: [Pack Format](/biome-packs/pack-format/).

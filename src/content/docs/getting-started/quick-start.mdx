@@ -1,0 +1,35 @@
+---
+title: Quick Start
+description: Scatter your first objects with RAF Scatter in six steps.
+lead: From an empty terrain to your first scatter in six steps.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Screenshot name="npanel-overview" />
+
+<Steps>
+
+1. **Add a ground.** Select your terrain mesh and click **Add Selected as Ground** (or **Add Ground** and pick it from the list).
+
+2. **Add a scatter system.** In *Scatter System* click **+** and choose **Paint** or **Procedural**.
+
+3. **Choose what to scatter.** Click **Use Instances**, then pick an **Object** or switch to **Collection**. Or click **Open Library** to import an asset from the Asset Browser.
+
+4. **Distribute.**
+   - Procedural: adjust **Density** and **Distance Min**.
+   - Paint: click **Start Painting** and paint on the ground with the brush toolbar on the left.
+
+5. **Shape it** with effectors (optional): open *Effectors*, click **+** and add a mask.
+
+6. **Save it as a biome** (optional): click the **Biomes** button in the *Scatter System* side column → **Save Biome Preset**.
+
+</Steps>
+
+## Where to next
+
+- Learn the building blocks in [Concepts](/concepts/).
+- Paint by hand: [Paint Mode](/guide/paint-mode/).
+- Distribute automatically: [Procedural Mode](/guide/procedural-mode/).
+- Shape the result: [Effectors](/guide/effectors/).
