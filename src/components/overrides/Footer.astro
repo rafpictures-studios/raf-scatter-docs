@@ -12,7 +12,7 @@ const links = [
 <DefaultFooter />
 
 <div class="credit not-content">
-	<p>RAF Scatter is made by <strong>{product.author}</strong>, {product.studio}.</p>
+	<p>© {new Date().getFullYear()} {product.author}</p>
 	<ul>
 		{
 			links.map((link) =>
@@ -51,11 +51,6 @@ const links = [
 		margin: 0;
 	}
 
-	strong {
-		color: var(--rs-text);
-		font-weight: 600;
-	}
-
 	ul {
 		display: flex;
 		gap: 1.25rem;
@@ -64,16 +59,13 @@ const links = [
 	}
 
 	a {
-		color: var(--rs-text);
-		font-weight: 500;
-		text-decoration: underline;
-		text-decoration-color: var(--rs-line-strong);
-		text-underline-offset: 0.22em;
-		transition: text-decoration-color 150ms var(--rs-ease);
+		color: var(--rs-text-2);
+		text-decoration: none;
+		transition: color 150ms var(--rs-ease);
 	}
 
 	a:hover {
-		text-decoration-color: currentColor;
+		color: var(--rs-text);
 	}
 
 	.pending {

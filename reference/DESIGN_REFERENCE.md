@@ -100,7 +100,7 @@ One radius system, applied everywhere:
 | **Tables** | Surface-coloured header row, one hairline between body rows, 12 px outer radius. |
 | **Icon tiles** (effectors, brushes) | Dark image well with the add-on icon centred, title and a plain-text note underneath. |
 | **Screenshots** | Dark image well. Until the real file exists: a quiet placeholder with the B2 description and the expected file name, set in the bottom-left corner. |
-| **Footer** | Under the prev / next links on every page: a hairline, then one quiet line: "RAF Scatter is made by **Rizki Alfajri**, RAF Pictures." with Instagram and YouTube links on the right (URLs in `src/data/product.ts`). |
+| **Footer** | Under the prev / next links on every page: a hairline, then one quiet line: "© {year} Rizki Alfajri" on the left (year set at build), Instagram and YouTube as plain grey links on the right (URLs in `src/data/product.ts`). |
 | **Icons** | Add-on icons from `reference/icons/` for product concepts. Interface glyphs (sun, moon, arrow, package) come from **Phosphor** only. No hand-drawn SVG icons. |
 
 ## 1.7 Motion

@@ -18,6 +18,6 @@ export const product = {
 	/** Release date of 0.1.0 for the changelog. Empty = "date to be announced". */
 	releaseDate: '',
 	/** Author links shown in the footer (same as `_LINKS` in the add-on's preferences.py). Empty = shown as plain text. */
-	instagramUrl: '',
-	youtubeUrl: '',
+	instagramUrl: 'https://www.instagram.com/rizqyalfajri/',
+	youtubeUrl: 'https://www.youtube.com/@rafpictures_studios',
 } as const;
