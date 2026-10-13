@@ -26,6 +26,7 @@
 	--rs-accent-text: #bba8eb;
 	--rs-accent-tint: #a48be014;
 	--rs-shadow-float: 0 1px 2px #0a0a0a4d, 0 8px 24px #0a0a0a59;
+	--rs-dot: #ffffff1c;
 
 	--rs-info: #4d77f6;
 	--rs-success: #6fcf97;
@@ -100,6 +101,7 @@
 	--rs-accent-text: #5b36a6;
 	--rs-accent-tint: #6f49bb12;
 	--rs-shadow-float: 0 1px 2px #1414140f, 0 8px 24px #1414141a;
+	--rs-dot: #1414141c;
 
 	--rs-info: #2245ae;
 	--rs-success: #13542f;

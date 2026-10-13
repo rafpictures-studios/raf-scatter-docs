@@ -47,7 +47,9 @@ Defined in `src/styles/tokens.css`. No pure `#000` or `#fff`: off-black and off-
 | Accent | `#a48be0` | `#6f49bb` (deep violet of `texture_mask.png`) |
 | Accent text (links, active nav, "Free") | `#bba8eb` | `#5b36a6` |
 
-The accent is used for links, the active nav item, the word "Free" and tags. The brand green of `manual.png` appears only inside the icons themselves and as a faint wash behind the Paint Mode bento cell.
+**Links and the current page carry no colour.** In the sidebar and "On this page", the current item is set apart by weight only (bold, full-strength text). Links in content are semibold, in heading colour, with a grey underline that darkens on hover. The accent is kept only for small tags (e.g. "Procedural only") and the violet wash in the Procedural bento cell. The brand green of `manual.png` appears only inside the icons themselves and as a faint wash behind the Paint Mode bento cell.
+
+**Background:** a subtle dot grid (1 px dots every 22 px, fixed to the window). Dot colour `#ffffff1c` on dark, `#1414141c` on light.
 
 Status colours appear only where they mean something: caution titles (`#e3c25a` dark / `#7a5b00` light) and danger titles (`#f07a7a` / `#a12d2d`).
 
@@ -81,7 +83,7 @@ One radius system, applied everywhere:
 ## 1.5 Layout
 
 - **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, a one-line credit, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
-- **Content column:** 42 rem (672 px) on docs pages; 56 rem on the home page (no table of contents there). Right-hand "On this page" list from 72 rem wide.
+- **Content column:** every page starts at the same left edge (sidebar + 2.5 rem padding). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content, not at the window edge.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
 - **Home:** hero → three-cell bento → key features in two grouped columns → closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
@@ -90,7 +92,7 @@ One radius system, applied everywhere:
 
 | Component | Rule |
 |---|---|
-| **Home hero** | One eyebrow ("**Free** add-on by Rizki Alfajri"), headline, one subtext line (max 20 words), two buttons (Download primary, Quick Start secondary), then the hero media. No version label, no meta strip under the buttons. |
+| **Home hero** | Headline, one subtext line (max 20 words), two buttons (Download primary, Quick Start secondary), then the hero media. No eyebrow, no version label, no meta strip under the buttons. |
 | **Home bento** | Exactly three cells. Paint Mode is the large cell; Procedural Mode and Biome Packs are stacked beside it. Each cell shows real add-on icons in a dark well. |
 | **Buttons** | Primary = solid heading-colour fill with background-colour text. Secondary = surface fill + 1 px strong line. Press state moves 1 px down. Labels stay on one line. |
 | **Notes** (`:::note`, `:::tip`, `:::caution`, `:::danger`) | A quiet paragraph on the surface colour. No icon, no side stripe, no tinted background. The title is set run-in as the bold opening sentence (a period is added automatically, so write titles without one). Only caution and danger titles are coloured. |
@@ -102,8 +104,9 @@ One radius system, applied everywhere:
 
 ## 1.7 Motion
 
-- The home hero enters in sequence: eyebrow, headline, text, buttons, media (fade + 10 px rise, 80 ms stagger). This sets the reading order.
-- Docs pages do not animate on load: readers move between them often.
+- **Page navigation** cross-fades the content (320 ms, ease-in-out `cubic-bezier(0.45, 0, 0.55, 1)`) using cross-document View Transitions. The sidebar card and header stay still. Browsers without support navigate normally.
+- The home hero enters in sequence: headline, text, buttons, media (fade + 10 px rise, 80 ms stagger). This sets the reading order.
+- Docs page content has no extra entrance animation beyond the page cross-fade.
 - Hover feedback is quick (150 ms, `cubic-bezier(0.16, 1, 0.3, 1)`): nav items get a hover background and a 2 px nudge; bento icons lift slightly.
 - Everything is turned off under `prefers-reduced-motion`.
 
