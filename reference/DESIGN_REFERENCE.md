@@ -51,7 +51,7 @@ Defined in `src/styles/tokens.css`. No pure `#000` or `#fff`: off-black and off-
 
 **Background:** a subtle dot grid (1 px dots every 22 px, fixed to the window). Dot colour `#ffffff1c` on dark, `#1414141c` on light.
 
-Status colours appear only where they mean something: caution titles (`#e3c25a` dark / `#7a5b00` light) and danger titles (`#f07a7a` / `#a12d2d`).
+No status colours: warnings are set apart by an outline, not by yellow or red.
 
 ## 1.3 Typography
 
@@ -82,8 +82,8 @@ One radius system, applied everywhere:
 
 ## 1.5 Layout
 
-- **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, a one-line credit, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
-- **Content block:** one 62 rem block, centred in the space right of the sidebar, so wide screens get breathing room on the left. Docs pages: 42 rem text + 2 × 2.5 rem padding + the 15 rem "On this page" list directly right of it. Home: 57 rem + 2 × 2.5 rem padding (no list). Both start at the same left edge.
+- **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
+- **Content column:** every page starts at the same left edge (sidebar + 2.5 rem padding). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
 - **Home:** hero → three-cell bento → key features in two grouped columns → closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
@@ -95,7 +95,7 @@ One radius system, applied everywhere:
 | **Home hero** | Headline, one subtext line (max 20 words), two buttons (Download primary, Quick Start secondary), then the hero media. No eyebrow, no version label, no meta strip under the buttons. |
 | **Home bento** | Exactly three cells. Paint Mode is the large cell; Procedural Mode and Biome Packs are stacked beside it. Each cell shows real add-on icons in a dark well. |
 | **Buttons** | Primary = solid heading-colour fill with background-colour text. Secondary = surface fill + 1 px strong line. Press state moves 1 px down. Labels stay on one line. |
-| **Notes** (`:::note`, `:::tip`, `:::caution`, `:::danger`) | A quiet paragraph on the surface colour. No icon, no side stripe, no tinted background. The title is set run-in as the bold opening sentence (a period is added automatically, so write titles without one). Only caution and danger titles are coloured. |
+| **Notes** (`:::note`, `:::tip`, `:::caution`, `:::danger`) | A quiet paragraph on the surface colour. No icon, no side stripe, no tinted background. The title is set run-in as the bold opening sentence (a period is added automatically, so write titles without one). Fully monochrome: note/tip sit on the grey surface; caution/danger are transparent with a 1 px strong-line outline instead of a colour. |
 | **Tags** (e.g. "Procedural only") | Small, sentence case, accent-tinted, 6 px radius. |
 | **Tables** | Surface-coloured header row, one hairline between body rows, 12 px outer radius. |
 | **Icon tiles** (effectors, brushes) | Dark image well with the add-on icon centred, title and a plain-text note underneath. |

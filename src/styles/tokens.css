@@ -149,6 +149,6 @@
 	}
 	/* Home (hero page, no table of contents) gets a wider column for the media and bento. */
 	:root[data-has-hero] {
-		--sl-content-width: 57rem;
+		--sl-content-width: 56rem;
 	}
 }

@@ -218,11 +218,10 @@ body {
 .starlight-aside__content a {
 	color: var(--rs-text);
 }
-.starlight-aside--caution .starlight-aside__title {
-	color: var(--rs-warning-text);
-}
-.starlight-aside--danger .starlight-aside__title {
-	color: var(--rs-error-text);
+/* Caution / danger stay monochrome: a 1px outline instead of a colour sets them apart from plain notes. */
+.starlight-aside:is(.starlight-aside--caution, .starlight-aside--danger) {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1px var(--rs-line-strong);
 }
 
 /* ---------- Badges: small quiet tag, sentence case ---------- */
@@ -368,23 +367,13 @@ body {
 
 /* ---------- Right-hand table of contents ---------- */
 
-/* Layout block: content (+ "On this page" on docs pages) is one 62rem block, centred in the space
-   right of the sidebar. Home and docs pages share the same block width, so the content always
-   starts at the same left edge, with breathing room from the sidebar on wide screens.
-   Docs: 42rem text + 2 x 2.5rem padding + 15rem TOC = 62rem. Home: 57rem + 2 x 2.5rem = 62rem. */
-.main-frame > .lg\:sl-flex {
-	max-width: 62rem;
-	margin-inline: auto;
-}
-
+/* Every page starts its content at the same left edge (sidebar + 2.5rem padding), home included.
+   On wide screens the "On this page" column sits directly right of the content. */
 .content-panel > .sl-container {
 	margin-inline: 0 !important;
 }
 
 @media (min-width: 72rem) {
-	.main-frame > .lg\:sl-flex {
-		justify-content: flex-start;
-	}
 	:root[data-has-toc] .main-pane {
 		flex: 0 1 calc(var(--sl-content-width) + 5rem);
 		width: auto !important;
