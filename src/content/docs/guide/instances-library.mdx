@@ -5,6 +5,7 @@ lead: Instances are the object or collection that is placed on every point.
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import CompareSlider from '../../../components/CompareSlider.astro';
 
 ## Use Instances
 
@@ -30,6 +31,18 @@ When you pick an instance, a system with an automatic name (`paintScatter_01`, `
 
 </TabItem>
 </Tabs>
+
+## Edge Falloff
+
+**Edge Falloff / Falloff** appear once the system has [masks](/guide/masks/). Move across the image to compare.
+
+<CompareSlider
+	before="before_falloff"
+	after="after_falloff"
+	beforeLabel="Before falloff"
+	afterLabel="After falloff"
+	alt="Scattered clover on a ground with a mask"
+/>
 
 ## Seeds
 

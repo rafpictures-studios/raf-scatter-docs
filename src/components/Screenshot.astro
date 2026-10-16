@@ -17,7 +17,8 @@ const spec = screenshots[name];
 if (!spec) throw new Error(`Unknown screenshot "${name}". Add it to src/data/screenshots.ts.`);
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
-	'/reference/screenshots/*.{png,jpg,jpeg,webp,avif,gif}',
+	// The numbered painting-session GIFs are sources for painting-session.mp4, never shown directly.
+	['/reference/screenshots/*.{png,jpg,jpeg,webp,avif,gif}', '!/reference/screenshots/painting-session[0-9]*'],
 	{ eager: true }
 );
 const videos = import.meta.glob<string>('/reference/screenshots/*.{mp4,webm}', {
@@ -33,16 +34,25 @@ const image = imagePath ? images[imagePath].default : undefined;
 const video = videoPath ? videos[videoPath] : undefined;
 const isGif = imagePath?.toLowerCase().endsWith('.gif');
 const expected = `reference/screenshots/${name}.${spec.format ? spec.format.split(' / ')[0] : 'png'}`;
+
+// Small UI captures (e.g. a 590 px dialog) are shown at their own size inside the dark well, never
+// stretched to the column width.
+const isSmall = !!image && image.width < 1200;
+const widths = image ? [720, 1080, 1440].filter((w) => w < image.width).concat(image.width) : [];
 ---
 
-<figure class="shot not-content" data-pagefind-ignore>
+<figure class:list={['shot not-content', { framed: isSmall }]} data-pagefind-ignore>
 	{
 		video ? (
-			<video class="media" src={video} autoplay loop muted playsinline aria-label={spec.alt} />
+			<video class="media" src={video} autoplay loop muted playsinline preload="auto" aria-label={spec.alt} />
 		) : image && isGif ? (
 			<img class="media" src={image.src} width={image.width} height={image.height} alt={spec.alt} loading="lazy" />
+		) : image && isSmall ? (
+			<div class="frame">
+				<Image src={image} alt={spec.alt} widths={widths} sizes={`${image.width}px`} />
+			</div>
 		) : image ? (
-			<Image class="media" src={image} alt={spec.alt} widths={[720, 1080, 1440]} sizes="(min-width: 72rem) 42rem, 100vw" />
+			<Image class="media" src={image} alt={spec.alt} widths={widths} sizes="(min-width: 72rem) 42rem, 100vw" />
 		) : (
 			<div class="placeholder" role="img" aria-label={`Screenshot placeholder: ${spec.description}`}>
 				<span class="tag">Screenshot placeholder</span>
@@ -67,6 +77,23 @@ const expected = `reference/screenshots/${name}.${spec.format ? spec.format.spli
 		border-radius: var(--rs-radius);
 		background-color: var(--rs-well);
 		box-shadow: 0 0 0 1px var(--rs-line);
+	}
+
+	.frame {
+		display: grid;
+		place-items: center;
+		padding: clamp(1rem, 4vw, 2rem);
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-well);
+		box-shadow: 0 0 0 1px var(--rs-line);
+	}
+
+	.frame img {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		border-radius: 6px;
 	}
 
 	/* Placeholder: quiet, left-aligned caption in the corner of an empty well. */

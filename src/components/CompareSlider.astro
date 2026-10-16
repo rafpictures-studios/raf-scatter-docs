@@ -1,0 +1,203 @@
+---
+/**
+ * Before / after comparison: both renders stacked, a vertical divider follows the pointer.
+ * Mouse: move left and right over the image. Touch: drag. Keyboard: arrow keys on the slider.
+ * Images come from reference/screenshots/<before>.<ext> and <after>.<ext>; a placeholder shows
+ * until both exist.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+
+interface Props {
+	before: string;
+	after: string;
+	beforeLabel?: string;
+	afterLabel?: string;
+	alt: string;
+	caption?: string;
+}
+
+const { before, after, beforeLabel = 'Before', afterLabel = 'After', alt, caption } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/reference/screenshots/*.{png,jpg,jpeg,webp,avif}', {
+	eager: true,
+});
+const find = (name: string) =>
+	Object.entries(files).find(([p]) => p.split('/').pop()!.replace(/\.[^.]+$/, '') === name)?.[1].default;
+
+const beforeImg = find(before);
+const afterImg = find(after);
+const widths = [720, 1080, 1440];
+const sizes = '(min-width: 72rem) 42rem, 100vw';
+---
+
+<figure class="compare not-content" data-pagefind-ignore>
+	{
+		beforeImg && afterImg ? (
+			<rs-compare style="--pos: 50%">
+				<div class="stage">
+					<Image class="img after" src={afterImg} alt={`${alt} (${afterLabel})`} widths={widths} sizes={sizes} />
+					<Image class="img before" src={beforeImg} alt={`${alt} (${beforeLabel})`} widths={widths} sizes={sizes} />
+					<span class="divider" aria-hidden="true">
+						<span class="grip">
+							<Icon name="arrows-left-right" size="1rem" />
+						</span>
+					</span>
+					<input
+						class="range"
+						type="range"
+						min="0"
+						max="100"
+						step="0.5"
+						value="50"
+						aria-label={`Compare ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()}`}
+					/>
+				</div>
+				<div class="labels" aria-hidden="true">
+					<span>{beforeLabel}</span>
+					<span>{afterLabel}</span>
+				</div>
+			</rs-compare>
+		) : (
+			<div class="placeholder">
+				Comparison placeholder: <code>{before}</code> / <code>{after}</code>
+			</div>
+		)
+	}
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+	class RsCompare extends HTMLElement {
+		connectedCallback() {
+			const stage = this.querySelector<HTMLElement>('.stage');
+			const range = this.querySelector<HTMLInputElement>('.range');
+			if (!stage || !range) return;
+
+			const set = (pct: number) => {
+				const clamped = Math.min(100, Math.max(0, pct));
+				this.style.setProperty('--pos', `${clamped}%`);
+				range.value = String(clamped);
+			};
+			const fromPointer = (e: PointerEvent) => {
+				const box = stage.getBoundingClientRect();
+				set(((e.clientX - box.left) / box.width) * 100);
+			};
+
+			// Mouse: the divider follows the cursor. Touch / pen: drag.
+			stage.addEventListener('pointermove', (e) => {
+				if (e.pointerType === 'mouse' || e.buttons) fromPointer(e);
+			});
+			stage.addEventListener('pointerdown', (e) => {
+				fromPointer(e);
+				stage.setPointerCapture(e.pointerId);
+			});
+			range.addEventListener('input', () => set(Number(range.value)));
+		}
+	}
+	customElements.define('rs-compare', RsCompare);
+</script>
+
+<style>
+	.compare {
+		margin-block: 1.75rem;
+	}
+
+	rs-compare {
+		display: block;
+	}
+
+	.stage {
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-well);
+		box-shadow: 0 0 0 1px var(--rs-line);
+		cursor: ew-resize;
+		touch-action: pan-y;
+		user-select: none;
+	}
+
+	.stage :global(.img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		pointer-events: none;
+	}
+
+	/* The "before" render sits on top and is cut at the divider. */
+	.stage :global(.before) {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		object-fit: cover;
+		clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+	}
+
+	.divider {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: var(--pos);
+		width: 2px;
+		margin-left: -1px;
+		background-color: #f2f2f2;
+		box-shadow: 0 0 0 1px #0a0a0a33;
+		pointer-events: none;
+	}
+
+	.grip {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		display: grid;
+		place-items: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: 999px;
+		background-color: #f2f2f2;
+		color: #141414;
+		box-shadow: 0 2px 10px #0a0a0a59;
+		transform: translate(-50%, -50%);
+	}
+
+	/* Invisible native slider on top: keyboard + screen reader access. */
+	.range {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+		pointer-events: none;
+	}
+
+	.range:focus-visible ~ .divider,
+	.stage:has(.range:focus-visible) .divider {
+		box-shadow: 0 0 0 3px var(--rs-accent);
+	}
+
+	.labels {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 0.6rem;
+		color: var(--rs-text-2);
+		font-size: 0.8125rem;
+	}
+
+	figcaption {
+		margin-top: 0.35rem;
+		color: var(--rs-text-2);
+		font-size: 0.8125rem;
+	}
+
+	.placeholder {
+		padding: 1.25rem;
+		border-radius: var(--rs-radius);
+		background-color: var(--rs-well);
+		color: #8a8a8a;
+		font-size: 0.8125rem;
+	}
+</style>

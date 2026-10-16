@@ -100,6 +100,8 @@ One radius system, applied everywhere:
 | **Tables** | Surface-coloured header row, one hairline between body rows, 12 px outer radius. |
 | **Icon tiles** (masks, brushes) | Dark image well with the add-on icon centred, title and a plain-text note underneath. |
 | **Screenshots** | Dark image well. Until the real file exists: a quiet placeholder with the B2 description and the expected file name, set in the bottom-left corner. |
+| **Compare slider** (before / after) | Two renders stacked in a dark well; a 2 px off-white divider with a round grip (Phosphor `arrows-left-right`) follows the mouse, drags on touch, and works with arrow keys. Labels sit under the image, never on it. Used for Edge Falloff. |
+| **Screenshots, small UI captures** | Captures narrower than 1200 px are shown at their own size, centred in the dark well with padding, never stretched. The painting session is one looping MP4 made from the author's GIFs. |
 | **Footer** | Under the prev / next links on every page: a hairline, then one quiet line: "© {year} Rizki Alfajri" on the left (year set at build), Instagram, YouTube and GitHub (source code, WEBSITE_GUIDE §B3) as plain grey links on the right (URLs in `src/data/product.ts`). |
 | **Icons** | Add-on icons from `reference/icons/` for product concepts. Interface glyphs (sun, moon, arrow, package) come from **Phosphor** only. No hand-drawn SVG icons. |
 
