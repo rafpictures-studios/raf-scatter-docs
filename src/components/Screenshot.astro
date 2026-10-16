@@ -1,11 +1,12 @@
 ---
 /**
- * Author screenshot from reference/screenshots/<name>.<ext>, or a clearly labelled placeholder
- * (WEBSITE_GUIDE §B2) when the file does not exist yet.
+ * Author screenshot from reference/screenshots/<name>.<ext> (or the file named by `file` in the spec).
+ * A missing screenshot shows a labelled placeholder in `npm run dev` only; the built site simply
+ * leaves it out, so visitors never see an empty box.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { screenshots, type ShotName } from '../data/screenshots';
+import { screenshots, type ShotName, type ShotSpec } from '../data/screenshots';
 
 interface Props {
 	name: ShotName;
@@ -13,7 +14,7 @@ interface Props {
 }
 
 const { name, caption } = Astro.props;
-const spec = screenshots[name];
+const spec: ShotSpec = screenshots[name];
 if (!spec) throw new Error(`Unknown screenshot "${name}". Add it to src/data/screenshots.ts.`);
 
 const images = import.meta.glob<{ default: ImageMetadata }>(
@@ -28,8 +29,9 @@ const videos = import.meta.glob<string>('/reference/screenshots/*.{mp4,webm}', {
 });
 
 const baseName = (path: string) => path.split('/').pop()!.replace(/\.[^.]+$/, '');
-const imagePath = Object.keys(images).find((p) => baseName(p) === name);
-const videoPath = Object.keys(videos).find((p) => baseName(p) === name);
+const fileName = spec.file ?? name;
+const imagePath = Object.keys(images).find((p) => baseName(p) === fileName);
+const videoPath = Object.keys(videos).find((p) => baseName(p) === fileName);
 const image = imagePath ? images[imagePath].default : undefined;
 const video = videoPath ? videos[videoPath] : undefined;
 const isGif = imagePath?.toLowerCase().endsWith('.gif');
@@ -39,8 +41,10 @@ const expected = `reference/screenshots/${name}.${spec.format ? spec.format.spli
 // stretched to the column width.
 const isSmall = !!image && image.width < 1200;
 const widths = image ? [720, 1080, 1440].filter((w) => w < image.width).concat(image.width) : [];
+const show = Boolean(video || image) || import.meta.env.DEV;
 ---
 
+{show && (
 <figure class:list={['shot not-content', { framed: isSmall }]} data-pagefind-ignore>
 	{
 		video ? (
@@ -63,6 +67,7 @@ const widths = image ? [720, 1080, 1440].filter((w) => w < image.width).concat(i
 	}
 	{caption && <figcaption>{caption}</figcaption>}
 </figure>
+)}
 
 <style>
 	.shot {

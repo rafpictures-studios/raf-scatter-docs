@@ -1,7 +1,7 @@
 ---
 /**
- * Before / after comparison: both renders stacked, a vertical divider follows the pointer.
- * Mouse: move left and right over the image. Touch: drag. Keyboard: arrow keys on the slider.
+ * Before / after comparison: both renders stacked, split by a vertical divider.
+ * The divider stays put on hover; press and drag (mouse or touch) to move it. Keyboard: arrow keys.
  * Images come from reference/screenshots/<before>.<ext> and <after>.<ext>; a placeholder shows
  * until both exist.
  */
@@ -85,14 +85,26 @@ const sizes = '(min-width: 72rem) 42rem, 100vw';
 				set(((e.clientX - box.left) / box.width) * 100);
 			};
 
-			// Mouse: the divider follows the cursor. Touch / pen: drag.
-			stage.addEventListener('pointermove', (e) => {
-				if (e.pointerType === 'mouse' || e.buttons) fromPointer(e);
-			});
+			// The divider stays put on hover; it only moves while the pointer is pressed and dragged.
+			let dragging = false;
+			const stop = (e: PointerEvent) => {
+				dragging = false;
+				stage.classList.remove('is-dragging');
+				if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+			};
 			stage.addEventListener('pointerdown', (e) => {
-				fromPointer(e);
+				if (e.pointerType === 'mouse' && e.button !== 0) return;
+				dragging = true;
+				stage.classList.add('is-dragging');
 				stage.setPointerCapture(e.pointerId);
+				fromPointer(e);
+				e.preventDefault();
 			});
+			stage.addEventListener('pointermove', (e) => {
+				if (dragging) fromPointer(e);
+			});
+			stage.addEventListener('pointerup', stop);
+			stage.addEventListener('pointercancel', stop);
 			range.addEventListener('input', () => set(Number(range.value)));
 		}
 	}
@@ -114,9 +126,13 @@ const sizes = '(min-width: 72rem) 42rem, 100vw';
 		border-radius: var(--rs-radius);
 		background-color: var(--rs-well);
 		box-shadow: 0 0 0 1px var(--rs-line);
-		cursor: ew-resize;
+		cursor: grab;
 		touch-action: pan-y;
 		user-select: none;
+	}
+
+	.stage.is-dragging {
+		cursor: grabbing;
 	}
 
 	.stage :global(.img) {
@@ -170,7 +186,6 @@ const sizes = '(min-width: 72rem) 42rem, 100vw';
 		height: 100%;
 		margin: 0;
 		opacity: 0;
-		cursor: ew-resize;
 		pointer-events: none;
 	}
 

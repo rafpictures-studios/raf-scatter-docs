@@ -11,6 +11,8 @@ export interface ShotSpec {
 	alt: string;
 	/** Suggested file type, shown on the placeholder. */
 	format?: string;
+	/** Use another screenshot's file for this slot (base name in reference/screenshots/). */
+	file?: string;
 }
 
 export const screenshots = {
@@ -29,7 +31,8 @@ export const screenshots = {
 	},
 	'procedural-instances': {
 		description: 'Procedural Mode with instances.',
-		alt: 'A Procedural scatter system with instances on the ground and its settings in the N-panel.',
+		alt: 'The Procedural Mode panel with Density, Distance Min, Seed and the instance settings, next to Scatter System and Masks.',
+		file: 'npanel-overview',
 	},
 	'mask-texture': {
 		description: 'Texture Mask with Edge Blend on (before/after renders work well).',
