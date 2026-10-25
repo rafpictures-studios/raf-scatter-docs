@@ -10,7 +10,7 @@
 
 ## 1. What is RAF Scatter?
 
-RAF Scatter is an ecosystem scattering toolkit for Blender. It places plants, rocks and any other objects on a surface ("ground") using Geometry Nodes, with two ways of working:
+RAF Scatter is an ecosystem scattering toolkit for Blender. It places plants, rocks and any other objects on a surface ("ground"), with two ways of working:
 
 - **Paint Mode** — paint the scatter by hand with brushes, directly on the ground.
 - **Procedural Mode** — let RAF Scatter distribute points automatically over the whole ground, then shape the result with masks.
@@ -34,7 +34,7 @@ Key features:
 ## 2. Requirements
 
 - **Blender 4.5 or newer** (tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS).
-- Windows, macOS and Linux (pure Python add-on).
+- Windows, macOS and Linux.
 
 ## 3. Installation
 
@@ -52,7 +52,7 @@ The workflow always follows the same chain: **Target Ground → Scatter System �
 | Term | Meaning |
 |---|---|
 | **Target Ground** | The mesh the scatter sits on. Every scatter system belongs to one ground. One mesh can be one ground only. |
-| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Each system is a Curves object with its own Geometry Nodes stack. Its type (Paint or Procedural) is fixed when it is created. |
+| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Its type (Paint or Procedural) is fixed when it is created. |
 | **Instances** | The object or collection that is placed on every point. |
 | **Mask** | A filter in a system's stack that removes or keeps points (by texture, height, slope, distance, a painted vertex group, or baked ambient occlusion). Masks stack; the newest is on top. |
 | **Animation** | Movement added to a system's instances, below its masks. Today: **Wind**. |
@@ -127,7 +127,7 @@ Collapsed by default, below Masks (header *Animation*, or *Animation (Wind)* whi
 ## 7. Paint Mode in depth
 
 ### 7.1 Painting session
-Click **Start Painting**. RAF Scatter switches the curve into Curves sculpt mode and prepares the viewport:
+Click **Start Painting**. RAF Scatter prepares the viewport:
 - The left toolbar shows only the five **scatter brushes**.
 - A **flat ring cursor** follows the ground under the mouse (it stays flat on uneven terrain).
 - A small **HUD** at the bottom left shows the active brush and its shortcuts.
@@ -156,9 +156,7 @@ Changing brush always selects all points first, so the brush acts on everything.
 | **Tab** | Leave painting (to Object Mode) |
 
 ### 7.4 Paint curves are protected
-A Paint system's curve **cannot enter Edit Mode or Sculpt Mode** on its own — its points are edited only through **Start Painting**. Tab on that curve shows a warning; choosing Edit Mode or Sculpt Mode from the mode menu (or Ctrl+Tab) sends it straight back to Object Mode with a message. Your own curves, meshes and Procedural systems keep Blender's normal modes, and disabling or uninstalling RAF Scatter gives every curve its normal Edit and Sculpt Mode back.
-
-The scatter brushes use Blender's own **Essentials** curve-sculpt brushes (Add, Density, Grow/Shrink, Delete, Slide). RAF Scatter checks the brush *type*, not its name, and switches back to the right Essentials brush if anything else (the last brush Blender remembered for a tool) takes its place. If an Essentials brush was edited on that computer (for example *Slide* set to Comb), it gets the right type for the painting session only; your own setting comes back when you stop painting.
+A Paint system's curve **cannot be opened in Edit Mode or Sculpt Mode**. Paint it with **Start Painting**; RAF Scatter shows a short message if you try another way.
 
 ## 8. Masks
 
@@ -173,15 +171,15 @@ Add masks with **+** in the Masks section. Each has an **Invert** option, and mo
 | **Vertex Mask** | A painted vertex group on the ground | **Paint New** (Start Paint opens Weight Paint on the ground) or **Existing Group**; Invert, Edge Blend | Procedural only |
 | **AO Mask** | Ambient occlusion baked on the ground (crevices, corners, under objects) | **Bake AO** first; then Radius, Invert (**on** by default: the scatter keeps to the occluded places); **Re-bake AO** | Paint & Procedural |
 
-**AO Mask — baking.** A new AO Mask shows a short note and a **Bake AO** button instead of its settings. Bake AO adds a point color attribute named `colorAO_id` to the Target Ground and bakes Cycles ambient occlusion into it. A progress bar (*Baking AO… 45%*) replaces the button while it runs; **Esc** cancels and leaves the previous bake untouched. The render engine and samples are switched only for the bake and restored afterwards, your active color attribute stays active, and the scatter systems themselves are left out so they never darken their own ground. When the bake succeeds the settings appear (the mask is wired to the ground and `colorAO_id` automatically; those two inputs are not shown). Every AO Mask on the same ground reads the same bake; use **Re-bake AO** after editing the ground or the objects on it. Baking needs Object Mode and the Cycles add-on (on by default).
+**AO Mask — baking.** A new AO Mask shows a short note and a **Bake AO** button instead of its settings. Bake AO bakes the ambient occlusion of the Target Ground; a progress bar (*Baking AO… 45%*) replaces the button while it runs, and **Esc** cancels and leaves the previous bake untouched. When the bake succeeds the settings appear: **Radius** and **Invert** (on by default). Every AO Mask on the same ground uses the same bake; use **Re-bake AO** after editing the ground or the objects on it. Bake in Object Mode; your render settings are not changed.
 
 Every **Seed** value in the panel has a dice button that rolls a new random seed. New systems, instances and masks start with a random seed so two of them never look identical.
 
 ## 8b. Node groups and sharing .blend files
 
-RAF Scatter **links** its Geometry Nodes groups from the add-on (`resources/node_groups.blend`) instead of copying them into your file, so they cannot be edited by accident and every file uses the installed version. Opening a file on another computer or Blender version that has RAF Scatter installed re-links automatically.
+A file made with RAF Scatter needs the add-on to open correctly; on any computer that has RAF Scatter installed it simply opens.
 
-**Sending a file to someone without RAF Scatter:** click the **link** icon in the RAF Scatter panel header (**Make Node Groups Local**) and confirm. Tick **Show All Inputs in Modifiers** to also show every input of the node groups in Blender's modifier panel (RAF Scatter normally hides them there and shows them in its own panel). The node groups are copied into the file, which then opens and renders correctly without the add-on. Do this last, right before sending — systems you add afterwards link again.
+**Sending a file to someone without RAF Scatter:** click the **link** icon in the RAF Scatter panel header (**Make Node Groups Local**) and confirm. Tick **Show All Inputs in Modifiers** to also show every setting in Blender's modifier panel. The file then opens and renders correctly without the add-on. Do this last, right before sending; systems added afterwards need it again.
 
 ## 9. Scatter Library (Asset Browser)
 
@@ -226,29 +224,13 @@ A biome pack is one file that contains biomes **and everything they need**: the 
 1. Save your biomes first (biome browser → Save Biome Preset), each with a preview (Preferences → Set Preview).
 2. **Preferences > RAF Scatter > Biome Library > Export Pack…**
 3. Fill in **Name**, **Author** (remembered), **Version**, tick the biomes to include, click **Export…**, choose where to save the `.rafpack`.
-4. RAF Scatter collects every asset the biomes use — from all your asset-library files and from the open file — into one `assets.blend`, packs all textures, and writes the pack. This runs in a background Blender process; Blender waits a moment while it works. Your open file is not changed.
+4. RAF Scatter gathers every asset the biomes use, with their materials and textures, into the pack. Blender waits a moment while it works; your open file is not changed.
 5. Assets or images that could not be found are listed as "not included".
 
 **Only include assets you have the right to share.** Packs never contain file paths from your computer.
 
-### 11.3 What is inside a pack
-A `.rafpack` is a regular zip:
-
-```
-MyPack.rafpack
-├── pack.json              name, author, version, date, Blender version, biome list
-├── biomes/
-│   ├── Forest Floor.rafbiome
-│   └── Forest Floor.png
-└── assets/
-    ├── assets.blend       all instance objects/collections, materials, packed textures (marked as assets)
-    └── textures/          Texture Mask images
-```
-
-Opening `assets.blend` directly shows "Library file, loading empty scene": the data is there but not linked to a scene (see the *Blender File* view of the Outliner). This is expected.
-
 ### 11.4 Selling packs
-Packs are plain zip files with no copy protection. The free add-on's licence does not cover your packs — they are your own content, and you choose their licence.
+Packs have no copy protection. The free add-on's licence does not cover your packs — they are your own content, and you choose their licence.
 
 ## 12. Preferences reference
 
@@ -277,9 +259,9 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - **AO Mask shows Bake AO again after loading a biome** — the bake belongs to a ground; a biome loaded onto another ground needs its own bake.
 - **All points vanish after adding an AO Mask** — the ground is not baked yet; click **Bake AO**.
 - **Pink / missing node groups on another computer** — the file was sent without **Make Node Groups Local** and that computer has no RAF Scatter. Install the add-on there, or make the groups local before sending.
-- **AO bake failed** — switch to Object Mode, make sure the ground is visible, and that the Cycles add-on is enabled. A ground whose modifiers change its vertex count cannot be baked.
+- **AO bake failed** — switch to Object Mode, make sure the ground is visible, and that Cycles is enabled in the add-ons.
 - **Edit Mode or Sculpt Mode refused on a curve** — it is a Paint system's curve; use Start Painting.
-- **Pack install says "not a RAF Scatter biome pack"** — the file has no `pack.json`; make sure you chose the `.rafpack` (or a zip that contains exactly one).
+- **Pack install says "not a RAF Scatter biome pack"** — make sure you chose the `.rafpack` file (or a downloaded `.zip` that contains exactly one).
 
 ## 15. FAQ
 
@@ -297,10 +279,11 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 
 **0.1.3** (25 Oct 2026)
 - AO Mask with a Bake AO step and progress bar; Wind animation with Reset / Copy / Paste; colour tags for systems.
-- Node groups are linked from the add-on; **Make Node Groups Local** for sharing files, optionally showing every input in the modifier panel.
+- **Make Node Groups Local** for sending a file to someone without RAF Scatter.
 - Biome load with a progress bar; Delete Target Ground confirmation; Add Selected as Ground uses every selected mesh.
 - Packs no longer touch the Asset Browser: their assets come in as instances when a biome loads; Open Library reuses assets already in the file and keeps assets imported together in one collection.
 - Biome Library back to the My Biomes / Imported drop-down with a list; new biome logo.
+- Scatter curves take the materials of their instances; more reliable scatter brushes; Paint system curves cannot be opened in Edit Mode or Sculpt Mode.
 
 **0.1.2** (17 Oct 2026)
 - Ground names follow the object name; biome thumbnails captured from the viewport and cropped to 1:1.
@@ -330,7 +313,7 @@ Roadmap:
    - Instances & Scatter Library (§6.3–6.4, §9)
    - Masks (§8)
 5. **Biomes** (§10)
-6. **Biome Packs** — Installing (§11.1), Creating (§11.2), Pack format (§11.3), Selling (§11.4).
+6. **Biome Packs** — Installing (§11.1), Creating (§11.2), Selling (§11.4).
 7. **Preferences** (§12) and **File Locations** (§13).
 8. **Troubleshooting & FAQ** (§14–15).
 9. **Changelog / Roadmap** (§16).
@@ -357,15 +340,20 @@ Roadmap:
 
 ## B3. Facts that must stay exact
 - UI names: **Paint Mode**, **Procedural Mode**, **Target Ground**, **Scatter System**, **Masks**, **Use Instances**, **Open Library**, **Start Painting / Stop Painting**, **Save Biome Preset**, **Load Biome**, **Install Pack…**, **Export Pack…**, **My Biomes / Imported**, **RAF Biome Installer**. Never call Paint Mode "Manual Mode". The filters are **Masks** (renamed from "Effectors" after 0.1.0 testing); never call them "Effectors" or "layers".
-- The animation is named **Wind** (section **Animation**, node group `gn_windAnimation`); while it is on, Random Rotation is 0 and Align Surface is off.
+- The animation is named **Wind** (section **Animation**); while it is on, Random Rotation is 0 and Align Surface is off.
 - File extensions: **`.rafbiome`** (one biome), **`.rafpack`** (pack).
 - Supported Blender: **4.5+, tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS**.
-- Slope Mask and Vertex Mask are **Procedural only**. AO Mask works in both modes and needs **Bake AO**; the bake attribute is named exactly **`colorAO_id`**.
+- Slope Mask and Vertex Mask are **Procedural only**. AO Mask works in both modes and needs **Bake AO**.
 - Painted points are **not** stored in biomes.
 - Website: **https://raf-scatter-docs.vercel.app/** — used as the add-on's Documentation link (`bl_info["doc_url"]`) and the Preferences **Website** button (`_LINKS` in `preferences.py`, with Instagram and YouTube).
 - Source code: **https://github.com/rafpictures-studios/raf-scatter** (public repo; link it in the footer next to Instagram and YouTube).
 - Download: **https://github.com/rafpictures-studios/raf-scatter/releases** — every Download button points here; the file is `raf_scatter.zip`. Never link the repo's "Download ZIP".
 - Licence: not decided yet — do not state one on the site.
+
+## B3b. Keep the kitchen closed
+- Pages say **what the user sees and does**, never how RAF Scatter works inside: no attribute, node group, file or folder names inside packs, no render engine / sample / pass details, no word on linking, brush types, Essentials brushes, handlers or modes used under the hood.
+- A restriction is stated as a plain fact for the user (e.g. *A Paint system's curve cannot be opened in Edit Mode or Sculpt Mode; paint it with Start Painting.*), without explaining the mechanism.
+- The same applies to release notes and the README.
 
 ## B4. Tone & style
 - Short, task-first pages ("Click **Use Instances**, then…"). Bold UI names exactly as in Blender.

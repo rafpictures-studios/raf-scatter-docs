@@ -5,6 +5,7 @@ Documentation website for **RAF Scatter**, a free Blender add-on by Rizki Alfajr
 ## Source of truth
 - `reference/WEBSITE_GUIDE.md` is the only source for product facts. Part A = page content, Part B = site map (B1), screenshots to capture (B2), facts that must stay exact (B3), tone (B4).
 - Never invent features, settings, shortcuts or version support that are not in the guide. If something is missing, ask.
+- Never explain how the add-on works inside (WEBSITE_GUIDE §B3b): describe only what the user sees and does; state restrictions as plain facts.
 - When the author says the guide was updated, re-read it and sync every affected page.
 
 ## Design

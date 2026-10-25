@@ -9,7 +9,7 @@ import IconTiles from '../../../components/IconTiles.astro';
 
 ## Painting session
 
-Click **Start Painting**. The button turns red and reads **Stop Painting** while you paint. RAF Scatter switches the curve into Curves sculpt mode and prepares the viewport:
+Click **Start Painting**. The button turns red and reads **Stop Painting** while you paint. RAF Scatter prepares the viewport:
 
 - The left toolbar shows only the five **scatter brushes**.
 - A **flat ring cursor** follows the ground under the mouse (it stays flat on uneven terrain).
@@ -54,11 +54,7 @@ Changing brush always selects all points first, so the brush acts on everything.
 
 ## Paint curves are protected
 
-A Paint system's curve **cannot enter Edit Mode or Sculpt Mode** on its own. Its points are edited only through **Start Painting**. <kbd>Tab</kbd> on that curve shows a warning; choosing Edit Mode or Sculpt Mode from the mode menu sends it straight back to Object Mode with a message. Your own curves, meshes and Procedural systems keep Blender's normal modes, and disabling or uninstalling RAF Scatter gives every curve its normal Edit and Sculpt Mode back.
-
-:::note[The scatter brushes]
-The scatter brushes use Blender's own **Essentials** curve-sculpt brushes. RAF Scatter checks the brush *type*, not its name. If an Essentials brush was edited on that computer (for example *Slide* set to Comb), it gets the right type for the painting session only; your own setting comes back when you stop painting.
-:::
+A Paint system's curve **cannot be opened in Edit Mode or Sculpt Mode**. Paint it with **Start Painting**; RAF Scatter shows a short message if you try another way.
 
 :::tip[Instances]
 To choose what is placed on the painted points, click **Use Instances**. See [Instances & Scatter Library](/guide/instances-library/).

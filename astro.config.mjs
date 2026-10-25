@@ -9,6 +9,7 @@ export default defineConfig({
 	// "Effectors" were renamed to "Masks" (WEBSITE_GUIDE §B3); keep the old URL working.
 	redirects: {
 		'/guide/effectors/': '/guide/masks/',
+		'/biome-packs/pack-format/': '/biome-packs/creating/',
 	},
 	integrations: [
 		starlight({
@@ -65,7 +66,6 @@ export default defineConfig({
 					items: [
 						{ label: 'Installing a Pack', slug: 'biome-packs/installing' },
 						{ label: 'Creating a Pack', slug: 'biome-packs/creating' },
-						{ label: 'Pack Format', slug: 'biome-packs/pack-format' },
 						{ label: 'Selling Packs', slug: 'biome-packs/selling' },
 					],
 				},
