@@ -182,7 +182,7 @@ RAF Scatter **links** its Geometry Nodes groups from the add-on (`resources/node
 
 ## 9. Scatter Library (Asset Browser)
 
-**Open Library** opens Blender's Asset Browser filtered to objects and collections. Select one asset and click **Import Selected Asset** in the RAF Scatter side panel to use it as the system's instance; select several to import them as one collection (you are asked for a name). Imported assets go into a hidden **SCATTER** collection. An asset that is already in the file — imported before, or brought in by loading a biome or a pack — is **reused** instead of imported again, so no `.001` copies pile up. Assets of the **Current File** library are used directly.
+**Open Library** opens Blender's Asset Browser filtered to objects and collections. Select one asset and click **Import Selected Asset** in the RAF Scatter side panel to use it as the system's instance; select several to import them as one collection (you are asked for a name; the common start of the asset names is suggested, e.g. `shrub_01`). Imported assets go into a hidden **SCATTER** collection; assets imported together live only inside their own collection there (`SCATTER > shrub_01`), also when one of them was imported on its own before. An asset that is already in the file — imported before, or brought in by loading a biome or a pack — is **reused** instead of imported again, so no `.001` copies pile up. Assets of the **Current File** library are used directly.
 
 Set which library opens by default in **Preferences > RAF Scatter > Scatter Library**. Register your own libraries in **Preferences > File Paths > Asset Libraries**.
 
@@ -192,7 +192,7 @@ A biome stores **all scatter systems of one ground**: their type, distribution v
 
 ### 10.1 Biome browser
 Click the **Biomes** button (the biome logo: three rounded squares and a green leaf) in the Scatter System side column. The same logo marks the Biome Library in the Preferences and the RAF Biome Installer.
-- **Save Biome Preset** — enter a name; an existing name is overwritten. **Capture viewport as preview** (on by default) renders the 3D viewport — without grid, gizmos or UI — as the biome's square thumbnail, so frame your view first. If the capture is not possible the biome is still saved with the default icon.
+- **Save Biome Preset** — with the **Biome Settings** button (gear) next to it, which opens the preferences. Enter a name; an existing name is overwritten. **Capture viewport as preview** (on by default) renders the 3D viewport — without grid, gizmos or UI — as the biome's square thumbnail, so frame your view first. If the capture is not possible the biome is still saved with the default icon.
 - **My Biomes / Imported** drop-down — your own biomes or biomes from installed packs.
 - Click the preview to pick a biome; its info (pack, system count, dates) shows below.
 - **Load Biome** adds its systems on top of the active ground, one system after the other with a progress bar above the Scatter System list (*Loading Forest… 40%*). **Esc** stops after the current system; the systems loaded so far stay. One load is one undo step.
@@ -214,10 +214,10 @@ A biome pack is one file that contains biomes **and everything they need**: the 
 1. **Preferences > RAF Scatter > Biome Library > Install Pack…**
 2. Choose a `.rafpack` file — or the `.zip` you downloaded, if it contains one `.rafpack`.
 3. The **RAF Biome Installer** panel on the right shows the pack name, version, author, number of biomes and size, and warns if an older version will be replaced.
-4. The pack's assets are always added to the Asset Browser as a library of their own ("<pack name> (RAF Pack)"): every mesh object, also the ones inside collections, can be dragged from there.
+4. The pack's assets are not added to the Asset Browser: loading one of its biomes brings the instances straight into the scene.
 5. Click **Install Pack**. Its biomes appear in the Biome Library under **Imported**.
 
-**Installed Packs** lists every pack in one row: name · version · author · biome count, with **Open Folder** and **Uninstall**. Uninstall removes the pack, its biomes and its asset library entry.
+**Installed Packs** lists every pack in one row: name · version · author · biome count, with **Open Folder** and **Uninstall**. Uninstall removes the pack and its biomes (and the Asset Browser entry an older version added).
 
 ### 11.2 Creating a pack (creators)
 1. Save your biomes first (biome browser → Save Biome Preset), each with a preview (Preferences → Set Preview).
@@ -277,7 +277,6 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - **AO bake failed** — switch to Object Mode, make sure the ground is visible, and that the Cycles add-on is enabled. A ground whose modifiers change its vertex count cannot be baked.
 - **Edit Mode refused on a curve** — it is a Paint system's curve; use Start Painting.
 - **Pack install says "not a RAF Scatter biome pack"** — the file has no `pack.json`; make sure you chose the `.rafpack` (or a zip that contains exactly one).
-- **Assets do not show in the Asset Browser after install** — Blender's preferences were not saved (auto-save is on by default). Packs exported before 0.1.3 only mark their top-level assets; re-export them to get every mesh object as an asset.
 
 ## 15. FAQ
 
@@ -297,7 +296,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - AO Mask with a Bake AO step and progress bar; Wind animation with Reset / Copy / Paste; colour tags for systems.
 - Node groups are linked from the add-on; **Make Node Groups Local** for sharing files, optionally showing every input in the modifier panel.
 - Biome load with a progress bar; Delete Target Ground confirmation; Add Selected as Ground uses every selected mesh.
-- Packs always add their assets (every mesh object) to the Asset Browser; Open Library reuses assets already in the file.
+- Packs no longer touch the Asset Browser: their assets come in as instances when a biome loads; Open Library reuses assets already in the file and keeps assets imported together in one collection.
 - Biome Library back to the My Biomes / Imported drop-down with a list; new biome logo.
 
 **0.1.2** (17 Oct 2026)
