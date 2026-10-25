@@ -293,7 +293,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 
 ## 16. Changelog & Roadmap
 
-**0.1.3** (in testing)
+**0.1.3** (25 Oct 2026)
 - AO Mask with a Bake AO step and progress bar; Wind animation with Reset / Copy / Paste; colour tags for systems.
 - Node groups are linked from the add-on; **Make Node Groups Local** for sharing files, optionally showing every input in the modifier panel.
 - Biome load with a progress bar; Delete Target Ground confirmation; Add Selected as Ground uses every selected mesh.
