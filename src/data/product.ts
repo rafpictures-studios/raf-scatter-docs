@@ -4,12 +4,12 @@
  */
 export const product = {
 	name: 'RAF Scatter',
-	version: '0.1.0',
+	version: '0.1.3',
 	author: 'Rizki Alfajri',
 	studio: 'RAF Pictures',
-	/** §B3: 5.0+, tested 5.0 and 5.1; 5.2 not yet. */
-	blenderShort: 'Blender 5.0+',
-	blenderTested: 'Tested on 5.0 and 5.1',
+	/** §B3: 4.5+, tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS. */
+	blenderShort: 'Blender 4.5+',
+	blenderTested: 'Tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS',
 	platforms: 'Windows, macOS, Linux',
 
 	/** §B3: every Download button points here; the file is raf_scatter.zip. Never the repo's "Download ZIP". */
@@ -19,7 +19,7 @@ export const product = {
 	sourceUrl: 'https://github.com/rafpictures-studios/raf-scatter',
 
 	// --- Placeholders: not in the guide yet, waiting for the author ---
-	/** Release date of 0.1.0 for the changelog. Empty = "date to be announced". */
+	/** Release date of the current version for the changelog. Empty = "date to be announced". */
 	releaseDate: '',
 	/** Author links shown in the footer (same as `_LINKS` in the add-on's preferences.py). Empty = shown as plain text. */
 	instagramUrl: 'https://www.instagram.com/rizqyalfajri/',

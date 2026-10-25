@@ -22,12 +22,14 @@ When you pick an instance, a system with an automatic name (`paintScatter_01`, `
 - **Object / Collection** switch and picker.
 - **Seed** (with random seed button), **Scale Min / Scale Max**, **Random Rotation**, **Translation**, **Local Space**.
 - **Edge Falloff / Falloff**: shown when the system has masks.
+- While [Wind](/guide/animation/) is on, **Random Rotation** is 0 and greyed.
 
 </TabItem>
 <TabItem label="Procedural systems">
 
 - **Open Library**, **Object / Collection**, **Align Surface**, **Scale Min / Scale Max**, **Random Rotation**, **Translation**, **Local Space**.
 - **Edge Falloff / Falloff**: when masks exist.
+- While [Wind](/guide/animation/) is on, **Random Rotation** is 0, **Align Surface** is off, and both are greyed.
 
 </TabItem>
 </Tabs>
@@ -54,7 +56,9 @@ Every **Seed** value in the panel has a dice button that rolls a new random seed
 
 - Select one asset and click **Import Selected Asset** in the RAF Scatter side panel to use it as the system's instance.
 - Select several to import them as one collection (you are asked for a name).
-- Imported assets go into a hidden **SCATTER** collection and are reused when imported again.
+- Imported assets go into a hidden **SCATTER** collection.
+- An asset that is already in the file (imported before, or brought in by loading a biome or a pack) is **reused** instead of imported again, so no `.001` copies pile up.
+- Assets of the **Current File** library are used directly.
 
 ### Choosing the library
 

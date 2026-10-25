@@ -22,6 +22,26 @@ The asset was neither in an asset library, a pack, nor the scene. Pick the insta
 
 Those two masks work only in Procedural systems.
 
+### All points vanish after adding an AO Mask
+
+The ground is not baked yet. Click **Bake AO**. See [AO Mask](/guide/masks/#ao-mask).
+
+### AO Mask shows Bake AO again after loading a biome
+
+The bake belongs to a ground. A biome loaded onto another ground needs its own bake.
+
+### AO bake failed
+
+Switch to Object Mode, make sure the ground is visible, and that the Cycles add-on is enabled. A ground whose modifiers change its vertex count cannot be baked.
+
+### The Wind button is greyed
+
+The system has no instances yet. Click **Use Instances** first. See [Animation](/guide/animation/).
+
+### Pink or missing node groups on another computer
+
+The file was sent without **Make Node Groups Local** and that computer has no RAF Scatter. Install the add-on there, or make the groups local before sending. See [Sharing .blend files](/guide/sharing-files/).
+
 ### Edit Mode refused on a curve
 
 It is a Paint system's curve. Use **Start Painting**. See [Paint curves are protected](/guide/paint-mode/#paint-curves-are-protected).
@@ -32,7 +52,7 @@ The file has no `pack.json`. Make sure you chose the `.rafpack` (or a zip that c
 
 ### Assets do not show in the Asset Browser after install
 
-The pack was installed without the Asset Browser option, or Blender's preferences were not saved (auto-save is on by default).
+Blender's preferences were not saved (auto-save is on by default). Packs exported before 0.1.3 only mark their top-level assets; re-export them to get every mesh object as an asset.
 
 ## FAQ
 

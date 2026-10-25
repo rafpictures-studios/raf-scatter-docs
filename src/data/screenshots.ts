@@ -17,8 +17,8 @@ export interface ShotSpec {
 
 export const screenshots = {
 	'npanel-overview': {
-		description: 'N-panel overview with a ground, two systems, and the Masks section open.',
-		alt: 'The RAF Scatter N-panel with a Target Ground, two scatter systems and the Masks section open.',
+		description: 'N-panel overview with a ground, coloured systems, Masks and Animation open.',
+		alt: 'The RAF Scatter N-panel: Target Ground, three colour-tagged scatter systems, Procedural Mode, an AO Mask and the Wind animation.',
 	},
 	'painting-session': {
 		description: 'Painting session: brush toolbar, ring cursor, HUD.',
@@ -54,6 +54,26 @@ export const screenshots = {
 		description: 'Vertex Mask with Edge Blend on (before/after renders work well).',
 		alt: 'Scatter shaped by a Vertex Mask with Edge Blend.',
 	},
+	'mask-ao': {
+		description: 'AO Mask before the bake (Bake AO), while baking (progress bar) and after (Radius, Invert, Re-bake AO).',
+		alt: 'Three states of the AO Mask: the Bake AO button, the Baking AO progress bar, and the Radius and Invert settings with Re-bake AO.',
+	},
+	'animation-wind': {
+		description: 'Animation section with Wind on: Reset, Copy, Paste and the wind settings.',
+		alt: 'The Animation section with the Wind toggle, Reset, Copy and Paste, and the Speed, Power, Scale, Distortion and Switch Direction settings.',
+	},
+	'biome-load-progress': {
+		description: 'Biome load progress bar above the Scatter System list.',
+		alt: 'The Scatter System section showing the Loading Forest progress bar above the colour-tagged system list.',
+	},
+	'make-local-dialog': {
+		description: 'Make Node Groups Local confirmation (link icon in the panel header).',
+		alt: 'The Make Node Groups Local dialog with the Show All Inputs in Modifiers option.',
+	},
+	'delete-ground-confirm': {
+		description: 'Delete Target Ground confirmation (press X on a ground).',
+		alt: 'The Delete Target Ground dialog naming how many scatter systems and masks go with the ground.',
+	},
 	'masks-copy-paste': {
 		description: 'Mask multi-select + Copy/Paste.',
 		alt: 'Several masks selected in the Masks list, with Copy Selected and Paste in the side column.',
@@ -67,16 +87,12 @@ export const screenshots = {
 		alt: 'The biome browser showing Imported biomes from installed packs.',
 	},
 	'prefs-biome-library-list': {
-		description: 'Preferences: Biome Library in List view.',
-		alt: 'RAF Scatter preferences, Biome Library in List view.',
-	},
-	'prefs-biome-library-thumbnails': {
-		description: 'Preferences: Biome Library in Thumbnails view.',
-		alt: 'RAF Scatter preferences, Biome Library in Thumbnails view.',
+		description: 'Preferences: Biome Library with the My Biomes / Imported drop-down.',
+		alt: 'RAF Scatter preferences, Biome Library showing My Biomes in the drop-down and the biome list.',
 	},
 	'prefs-installed-packs': {
-		description: 'Preferences: Installed Packs row.',
-		alt: 'RAF Scatter preferences, Installed Packs with Open Folder and Uninstall.',
+		description: 'Preferences: an Imported biome with its details, and the Installed Packs row.',
+		alt: 'RAF Scatter preferences, an Imported pack biome with its details, and Installed Packs with Open Folder and Uninstall.',
 	},
 	'install-pack-installer': {
 		description: 'Install Pack file browser with the RAF Biome Installer panel.',

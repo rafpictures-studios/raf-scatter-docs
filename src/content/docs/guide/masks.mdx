@@ -1,6 +1,6 @@
 ---
 title: Masks
-description: 'Texture, Position, Slope, Proximity and Vertex masks: what they filter, their settings, Edge Blend, and how to copy and paste them.'
+description: 'Texture, Position, Slope, Proximity, Vertex and AO masks: what they filter, their settings, Edge Blend, and how to copy and paste them.'
 lead: Masks are filters in a system's stack that remove or keep points. They stack, and the newest is on top.
 ---
 
@@ -15,6 +15,7 @@ import IconTiles from '../../../components/IconTiles.astro';
 		{ icon: 'slope-mask', title: 'Slope Mask', note: 'Procedural only', href: '#slope-mask' },
 		{ icon: 'proximity-mask', title: 'Proximity Mask', note: 'Paint & Procedural', href: '#proximity-mask' },
 		{ icon: 'vertex-mask', title: 'Vertex Mask', note: 'Procedural only', href: '#vertex-mask' },
+		{ icon: 'ao-mask', title: 'AO Mask', note: 'Paint & Procedural', href: '#ao-mask' },
 	]}
 />
 
@@ -29,6 +30,7 @@ Add masks with **+** in the *Masks* section. Each has an **Invert** option, and 
 | **Slope Mask** | Surface steepness | Procedural only |
 | **Proximity Mask** | Distance to an object or collection | Paint & Procedural |
 | **Vertex Mask** | A painted vertex group on the ground | Procedural only |
+| **AO Mask** | Ambient occlusion baked on the ground (crevices, corners, under objects) | Paint & Procedural |
 
 ## Texture Mask
 
@@ -74,6 +76,22 @@ Filters by a painted vertex group on the ground.
 
 <Screenshot name="mask-vertex" />
 
+## AO Mask
+
+Filters by ambient occlusion baked on the ground: crevices, corners and the places under objects.
+
+A new AO Mask shows a short note and a **Bake AO** button instead of its settings.
+
+- **Bake AO** adds a point color attribute named `colorAO_id` to the Target Ground and bakes Cycles ambient occlusion into it. A progress bar (*Baking AO… 45%*) replaces the button while it runs; <kbd>Esc</kbd> cancels and leaves the previous bake untouched.
+- When the bake succeeds the settings appear: **Radius** and **Invert**. Invert is **on** by default, so the scatter keeps to the occluded places. The mask is wired to the ground and `colorAO_id` automatically; those two inputs are not shown.
+- **Re-bake AO** after editing the ground or the objects on it. Every AO Mask on the same ground reads the same bake.
+
+<Screenshot name="mask-ao" />
+
+:::note[What the bake changes]
+The render engine and samples are switched only for the bake and restored afterwards, your active color attribute stays active, and the scatter systems themselves are left out so they never darken their own ground. Baking needs Object Mode and the Cycles add-on (on by default).
+:::
+
 ## Edge Blend
 
 An optional setting on most masks that breaks up the mask border with noise. Settings: Mode, Value, Seed, Scale, Detail, Roughness.
@@ -82,7 +100,7 @@ An optional setting on most masks that breaks up the mask border with noise. Set
 
 - Side column: **+** Add mask, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
 - **Selecting:** click selects one; **Shift-click** or **Ctrl-click** adds/removes from the selection (like the Outliner). Unselected rows are dimmed while several are selected. Double-click renames.
-- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of another system's stack, also across systems.
+- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of **another** system's stack, also across grounds. Paste is greyed out in the system the masks were copied from.
 - Eye / camera icons toggle the mask; **Alt-click** isolates it.
 
 <Screenshot name="masks-copy-paste" />

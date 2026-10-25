@@ -1,6 +1,6 @@
 ---
 title: Concepts
-description: Target Ground, Scatter System, Instances, Masks, Biomes and Biome Packs explained.
+description: Target Ground, Scatter System, Instances, Masks, Animation, Biomes and Biome Packs explained.
 lead: 'The workflow always follows the same chain: <strong>Target Ground → Scatter System → Masks</strong>.'
 ---
 
@@ -15,7 +15,8 @@ import FlowDiagram from '../../components/FlowDiagram.astro';
 | **Target Ground** | The mesh the scatter sits on. Every scatter system belongs to one ground. One mesh can be one ground only. |
 | **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Each system is a Curves object with its own Geometry Nodes stack. Its type (Paint or Procedural) is fixed when it is created. |
 | **Instances** | The object or collection that is placed on every point. |
-| **Mask** | A filter in a system's stack that removes or keeps points (by texture, height, slope, distance, or a painted vertex group). Masks stack; the newest is on top. |
+| **Mask** | A filter in a system's stack that removes or keeps points (by texture, height, slope, distance, a painted vertex group, or baked ambient occlusion). Masks stack; the newest is on top. |
+| **Animation** | Movement added to a system's instances, below its masks. Today: **Wind**. |
 | **Biome** | A saved preset of *all* scatter systems of one ground (settings, instances, masks, seeds). |
 | **Biome Pack** | A `.rafpack` file that bundles one or more biomes together with their assets, for sharing. |
 

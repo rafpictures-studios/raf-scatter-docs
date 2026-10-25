@@ -1,0 +1,32 @@
+---
+title: Sharing .blend files
+description: How RAF Scatter links its node groups, and how to send a file to someone without the add-on.
+lead: RAF Scatter <strong>links</strong> its Geometry Nodes groups from the add-on instead of copying them into your file.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+Linked node groups cannot be edited by accident, and every file uses the version of RAF Scatter that is installed. Opening a file on another computer or Blender version that has RAF Scatter installed re-links automatically.
+
+## Send a file to someone without RAF Scatter
+
+<Steps>
+
+1. Finish the scene first. Systems you add afterwards link again.
+
+2. Click the **link** icon in the RAF Scatter panel header (**Make Node Groups Local**).
+
+3. Optional: tick **Show All Inputs in Modifiers** to also show every input of the node groups in Blender's modifier panel. RAF Scatter normally hides them there and shows them in its own panel.
+
+4. Click **Make Local**, then save and send the file.
+
+</Steps>
+
+<Screenshot name="make-local-dialog" />
+
+The node groups are now copied into the file and can be edited. The file opens and renders correctly without the add-on.
+
+:::tip[Pink or missing node groups on another computer?]
+The file was sent without **Make Node Groups Local** and that computer has no RAF Scatter. Install the add-on there, or make the groups local before sending.
+:::

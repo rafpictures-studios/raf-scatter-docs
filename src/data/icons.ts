@@ -9,6 +9,8 @@ import positionMask from '../../reference/icons/position_mask.png';
 import slopeMask from '../../reference/icons/slope_mask.png';
 import proximityMask from '../../reference/icons/proximity_mask.png';
 import vertexMask from '../../reference/icons/vertex_mask.png';
+import aoMask from '../../reference/icons/ao_mask.png';
+import biome from '../../reference/icons/biome.png';
 import brushAdd from '../../reference/icons/brush_line.png';
 import brushDensity from '../../reference/icons/brush_density.png';
 import brushGrow from '../../reference/icons/brush_grow.png';
@@ -26,6 +28,8 @@ export const icons = {
 	'slope-mask': slopeMask,
 	'proximity-mask': proximityMask,
 	'vertex-mask': vertexMask,
+	'ao-mask': aoMask,
+	biome,
 	'brush-add': brushAdd,
 	'brush-density': brushDensity,
 	'brush-grow': brushGrow,

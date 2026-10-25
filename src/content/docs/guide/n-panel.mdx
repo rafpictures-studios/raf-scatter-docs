@@ -8,21 +8,34 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 <Screenshot name="npanel-overview" />
 
+The **link** icon in the panel header is **Make Node Groups Local**, for sending a file to someone without the add-on. → [Sharing .blend files](/guide/sharing-files/)
+
 ## Target Ground
 
 - Ground drop-down, **select** (selects the ground in the viewport), **+** add ground (popup picker), **trash** remove ground.
-- **Add Selected as Ground** uses the active mesh.
+- **Add Selected as Ground** adds every **selected** mesh (the ones with the orange outline) as a ground. With several selected, the active one becomes the active ground. An object that is only active (no outline) is ignored, and meshes that are already a ground are skipped.
+- Renaming the ground object (Outliner or anywhere else) renames it in the panel too.
 
 :::note
 Removing a ground also removes every scatter system and mask built on it (you are asked to confirm). The ground mesh itself and your assets are never deleted.
 :::
 
+### Deleting the ground object
+
+Pressing <kbd>X</kbd> or <kbd>Delete</kbd> on a ground in the viewport or the Outliner asks first, and names how many scatter systems and masks go with it. If the object is deleted another way (a menu or a script), its scatter systems are cleaned up automatically and a message says so. <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings everything back.
+
+<Screenshot name="delete-ground-confirm" />
+
 ## Scatter System
 
 - List of the systems of the active ground. Click to select; double-click to rename.
+- Each system has a **colour tag**: the square in front of its name. New systems get a random colour no other system of the ground has (colours repeat only after 12 systems). Click the square to pick your own.
 - Eye / camera icons: viewport / render visibility. **Alt-click** an icon to **isolate** that system (hide all others); Alt-click again to show all.
 - Side column: **+** Add (Paint / Procedural), **−** Remove, **Duplicate**, then **Biomes** (opens the [biome browser](/biomes/#biome-browser)) and **Biome Settings** (opens the add-on preferences).
 - A new system is placed in the same collection as its ground.
+- While a biome loads, a progress bar sits above the list.
+
+<Screenshot name="biome-load-progress" />
 
 ## Paint Mode
 
@@ -41,9 +54,13 @@ Collapsed by default. A list of the masks of the active system plus their settin
 
 - Side column: **+** Add mask, **−** Remove, **Duplicate**, **Copy Selected**, **Paste**.
 - **Selecting:** click selects one; **Shift-click** or **Ctrl-click** adds/removes from the selection (like the Outliner). Unselected rows are dimmed while several are selected. Double-click renames.
-- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of another system's stack, also across systems. Slope and Vertex masks are skipped when pasting into a Paint system.
+- **Copy Selected / Paste:** copy one or more masks (with all values) and paste them on top of **another** system's stack, also across grounds. Paste is greyed out in the system the masks were copied from. Slope and Vertex masks are skipped when pasting into a Paint system.
 - Eye / camera icons toggle the mask; **Alt-click** isolates it.
 
 <Screenshot name="masks-copy-paste" />
 
 Every mask and its settings: [Masks](/guide/masks/).
+
+## Animation
+
+Collapsed by default, below Masks. The **Wind** toggle with **Reset**, **Copy** and **Paste** next to it, and the wind settings while it is on. → [Animation](/guide/animation/)

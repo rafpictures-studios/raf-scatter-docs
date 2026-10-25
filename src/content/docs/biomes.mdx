@@ -1,7 +1,7 @@
 ---
 title: Biomes
 description: Save every scatter system of a ground as one preset and load it onto any other ground.
-lead: 'A biome stores <strong>all scatter systems of one ground</strong>: their type, distribution values, instances, masks, seeds and visibility.'
+lead: 'A biome stores <strong>all scatter systems of one ground</strong>: their type, distribution values, instances, masks, animation, seeds and visibility.'
 ---
 
 import Screenshot from '../../components/Screenshot.astro';
@@ -12,9 +12,9 @@ Paint systems load with their settings and an empty canvas, so you can paint the
 
 ## Biome browser
 
-Click the **Biomes** button in the *Scatter System* side column.
+Click the **Biomes** button (the biome logo: three rounded squares and a green leaf) in the *Scatter System* side column.
 
-- **Save Biome Preset**: enter a name; an existing name is overwritten.
+- **Save Biome Preset**: enter a name; an existing name is overwritten. **Capture viewport as preview** (on by default) renders the 3D viewport, without grid, gizmos or UI, as the biome's square thumbnail, so frame your view first. If the capture is not possible the biome is still saved with the default icon.
 - **My Biomes / Imported** drop-down: your own biomes or biomes from installed packs.
 - Click the preview to pick a biome; its info (pack, system count, dates) shows below.
 - **Load Biome** adds its systems on top of the active ground. One load is one undo step.
@@ -23,26 +23,29 @@ Click the **Biomes** button in the *Scatter System* side column.
 
 <Screenshot name="biome-browser-imported" />
 
+### While a biome loads
+
+The systems are added one after the other, with a progress bar above the *Scatter System* list (*Loading Forest… 40%*). <kbd>Esc</kbd> stops after the current system; the systems loaded so far stay.
+
+<Screenshot name="biome-load-progress" />
+
 ### How instances are found again
 
 - Assets from an asset library are re-imported from that library.
 - Assets from a pack come from the pack.
 - Other objects are matched by name in the scene.
 
-Anything that cannot be found is reported and left empty.
+Anything that cannot be found is reported and left empty. An AO Mask needs a new **Bake AO** on the ground it was loaded onto.
 
 ## Managing biomes (Preferences)
 
 Open **Edit > Preferences > Add-ons > RAF Scatter > Biome Library**, or click the **Biome Settings** button in the N-panel.
 
-- **My Biomes / Imported** drop-down.
-- **List** or **Thumbnails** view (icons at the right); in Thumbnails a **Size** slider (64-256 px). Click a biome's name to select it.
-- My Biomes: **Rename**, **Delete**, **Open Folder**; **Set Preview** picks a .png/.jpg as the thumbnail.
-- Imported biomes are read-only (uninstall the pack instead).
+- **My Biomes / Imported** drop-down above the list: your own biomes (with the save date) or the biomes of installed packs (with the pack name).
+- My Biomes: **Rename**, **Delete**, **Open Folder**; **Set Preview** picks a .png/.jpg as the thumbnail, **Capture** re-captures it from the 3D viewport. Thumbnails are always centre-cropped to 1:1 and stored as PNG (max 512 px).
+- Imported biomes are read-only (uninstall the pack instead); **Open Folder** opens the selected biome's pack folder.
 - Details: preview, system counts, created/modified dates, file location.
 
 <Screenshot name="prefs-biome-library-list" />
-
-<Screenshot name="prefs-biome-library-thumbnails" />
 
 To share biomes with their assets, export them as a [Biome Pack](/biome-packs/creating/).

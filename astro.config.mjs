@@ -55,6 +55,8 @@ export default defineConfig({
 						{ label: 'Procedural Mode', slug: 'guide/procedural-mode' },
 						{ label: 'Instances & Scatter Library', slug: 'guide/instances-library' },
 						{ label: 'Masks', slug: 'guide/masks' },
+						{ label: 'Animation', slug: 'guide/animation' },
+						{ label: 'Sharing .blend files', slug: 'guide/sharing-files' },
 					],
 				},
 				{ label: 'Biomes', slug: 'biomes' },

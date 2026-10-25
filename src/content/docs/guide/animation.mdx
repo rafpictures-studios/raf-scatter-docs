@@ -1,0 +1,50 @@
+---
+title: Animation
+description: Animate the scattered instances with Wind, and copy the same wind to other systems.
+lead: Animation moves a system's instances. It sits below <em>Masks</em> in the N-panel. Today there is one animation, <strong>Wind</strong>.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+
+<Screenshot name="animation-wind" />
+
+## Turn on the wind
+
+<Steps>
+
+1. Make sure the system uses instances: click **Use Instances** first. Without instances the **Wind** button is greyed and says *Turn on Use Instances first*.
+
+2. Open the *Animation* section and click **Wind**. The header now reads *Animation (Wind)*.
+
+3. Play the timeline to see the instances move.
+
+</Steps>
+
+Click **Wind** again to turn it off. It works in Paint and Procedural systems, is saved in [biomes](/biomes/) and is kept when you **Duplicate** a system.
+
+## Settings
+
+| Setting | Default |
+|---|---|
+| **Speed** | 20 |
+| **Power** | 0.2 |
+| **Scale** | 1 |
+| **Distortion** | 10 |
+| **Switch Direction** | off |
+
+None of the values goes below 0.
+
+## Reset, Copy and Paste
+
+The three buttons next to **Wind**:
+
+- **Reset** puts every wind setting back to its default.
+- **Copy** copies the wind settings of this system.
+- **Paste** uses the copied settings in another system, so both move the same. It turns the wind on there if needed, and it is greyed in the system you copied from.
+
+## What the wind changes
+
+:::caution[Random Rotation and Align Surface]
+While the wind is on, **Random Rotation** is set to 0 and **Align Surface** is turned off, and both are greyed in the instance settings: the wind only works without them. Turning the wind off gives them their previous values back.
+:::
