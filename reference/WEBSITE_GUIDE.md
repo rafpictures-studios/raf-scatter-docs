@@ -89,6 +89,7 @@ The RAF Scatter tab has these sections, top to bottom.
 - Eye / camera icons: viewport / render visibility. **Alt-click** an icon to **isolate** that system (hide all others); Alt-click again to show all.
 - Side column: **+** Add (Paint / Procedural), **−** Remove, **Duplicate**, then **Biomes** (opens the biome browser) and **Biome Settings** (opens the add-on preferences).
 - A new system is placed in the same collection as its ground.
+- **Materials follow the instances:** once a system has instances, its curve gets their materials (one slot per different material; one slot when every object shares the same material). Select the scatter curve and edit the materials in the Material tab, no need to find the hidden instance objects. Changing the instance updates the slots.
 - While a biome loads, a progress bar (*Loading Forest… 40%*) sits above the list.
 
 ### 6.3 Paint Mode
@@ -155,7 +156,9 @@ Changing brush always selects all points first, so the brush acts on everything.
 | **Tab** | Leave painting (to Object Mode) |
 
 ### 7.4 Paint curves are protected
-A Paint system's curve **cannot enter Edit Mode** — its points are edited only through Start Painting. Tab on that curve shows a warning; choosing Edit Mode from the mode menu sends it straight back to Object Mode with a message. Your own curves, meshes and Procedural systems keep Blender's normal Edit Mode.
+A Paint system's curve **cannot enter Edit Mode or Sculpt Mode** on its own — its points are edited only through **Start Painting**. Tab on that curve shows a warning; choosing Edit Mode or Sculpt Mode from the mode menu (or Ctrl+Tab) sends it straight back to Object Mode with a message. Your own curves, meshes and Procedural systems keep Blender's normal modes, and disabling or uninstalling RAF Scatter gives every curve its normal Edit and Sculpt Mode back.
+
+The scatter brushes use Blender's own **Essentials** curve-sculpt brushes (Add, Density, Grow/Shrink, Delete, Slide). RAF Scatter checks the brush *type*, not its name, and switches back to the right Essentials brush if anything else (the last brush Blender remembered for a tool) takes its place. If an Essentials brush was edited on that computer (for example *Slide* set to Comb), it gets the right type for the painting session only; your own setting comes back when you stop painting.
 
 ## 8. Masks
 
@@ -275,7 +278,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - **All points vanish after adding an AO Mask** — the ground is not baked yet; click **Bake AO**.
 - **Pink / missing node groups on another computer** — the file was sent without **Make Node Groups Local** and that computer has no RAF Scatter. Install the add-on there, or make the groups local before sending.
 - **AO bake failed** — switch to Object Mode, make sure the ground is visible, and that the Cycles add-on is enabled. A ground whose modifiers change its vertex count cannot be baked.
-- **Edit Mode refused on a curve** — it is a Paint system's curve; use Start Painting.
+- **Edit Mode or Sculpt Mode refused on a curve** — it is a Paint system's curve; use Start Painting.
 - **Pack install says "not a RAF Scatter biome pack"** — the file has no `pack.json`; make sure you chose the `.rafpack` (or a zip that contains exactly one).
 
 ## 15. FAQ
