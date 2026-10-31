@@ -2,7 +2,7 @@
 
 > **Purpose of this file.** This is the knowledge source for building the RAF Scatter documentation website. Part A is the user-facing documentation content (write the website pages from it). Part B is guidance for whoever builds the site: page structure, screenshots to capture, and facts that must not be changed.
 >
-> Product facts in this file match RAF Scatter **0.1.3** as tested in Blender 4.5, 5.0, 5.1 and 5.2. Author: **Rizki Alfajri** (RAF Pictures). Release model: **free add-on**; biome packs can be shared or sold separately.
+> Product facts in this file match RAF Scatter **0.1.4** as tested in Blender 4.5, 5.0, 5.1 and 5.2. Author: **Rizki Alfajri** (RAF Pictures). Release model: **free add-on**; biome packs can be shared or sold separately.
 
 ---
 
@@ -276,6 +276,13 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 **Does a pack need the add-on?** Yes, packs are installed and loaded with RAF Scatter.
 
 ## 16. Changelog & Roadmap
+
+**0.1.4** (31 Oct 2026)
+- Pack biomes load every instance with its own mesh.
+- Pack biomes reuse one material for every instance that shares it, no more `.001` copies.
+- Nothing a biome or the Scatter Library brings into the scene is marked as an asset.
+- **Import Selected** always closes the Asset Browser window, also with several assets selected.
+- Several assets from different files import together.
 
 **0.1.3** (25 Oct 2026)
 - AO Mask with a Bake AO step and progress bar; Wind animation with Reset / Copy / Paste; colour tags for systems.
