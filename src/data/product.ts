@@ -4,7 +4,7 @@
  */
 export const product = {
 	name: 'RAF Scatter',
-	version: '0.1.3',
+	version: '0.1.4',
 	author: 'Rizki Alfajri',
 	studio: 'RAF Pictures',
 	/** §B3: 4.5+, tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS. */
