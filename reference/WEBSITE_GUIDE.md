@@ -278,6 +278,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 ## 16. Changelog & Roadmap
 
 **0.1.4** (31 Oct 2026)
+- The add-on preferences show when a newer RAF Scatter is available, with a Download button (checks about once a day, only with Allow Online Access on).
 - Pack biomes load every instance with its own mesh.
 - Pack biomes reuse one material for every instance that shares it, no more `.001` copies.
 - Nothing a biome or the Scatter Library brings into the scene is marked as an asset.
