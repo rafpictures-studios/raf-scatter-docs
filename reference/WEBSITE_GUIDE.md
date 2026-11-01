@@ -283,6 +283,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - Nothing a biome or the Scatter Library brings into the scene is marked as an asset.
 - **Import Selected** always closes the Asset Browser window, also with several assets selected.
 - Several assets from different files import together.
+- Renaming a ground object in the Outliner renames the Target Ground in the panel, also after opening a saved file.
 
 **0.1.3** (25 Oct 2026)
 - AO Mask with a Bake AO step and progress bar; Wind animation with Reset / Copy / Paste; colour tags for systems.
