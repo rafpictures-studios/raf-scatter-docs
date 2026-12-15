@@ -1,11 +1,12 @@
 ---
-/**
- * Home bento: exactly three cells for the three ways in (Paint Mode, Procedural Mode, Biome Packs).
- * Paint Mode is the large cell; each cell shows real add-on icons rather than decoration.
- */
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import { icons } from '../data/icons';
+
+import pathIcon from '../../reference/icons/path.png';
+import penIcon from '../../reference/icons/pen_path.png';
+import stitchIcon from '../../reference/icons/stitch_cross.png';
+import boltIcon from '../../reference/icons/bolt_hex.png';
 
 const brushes = [
 	icons['brush-add'],
@@ -51,7 +52,20 @@ const masks = [
 		</span>
 	</a>
 
-	<a class="cell packs" href="/biome-packs/installing/">
+	<a class="cell path" href="/guide/path-mode/">
+        <span class="visual">
+            <Image class="hero-icon" src={pathIcon} alt="" width={128} height={128} />
+            <span class="row" aria-hidden="true">
+                {[penIcon, stitchIcon, boltIcon].map((src) => <Image src={src} alt="" width={64} height={64} />)}
+            </span>
+        </span>
+        <span class="copy">
+            <span class="title">Path Mode <span class="edition">Pro</span></span>
+            <span class="text">Draw seams, place bolts or scatter assets along a curve.</span>
+        </span>
+    </a>
+
+    <a class="cell packs" href="/biome-packs/installing/">
 		<span class="visual">
 			<Icon name="package" size="2.25rem" class="pack-icon" />
 			<code class="ext">.rafpack</code>
@@ -140,7 +154,20 @@ const masks = [
 		color: #e6e6e6;
 	}
 
-	.ext {
+    .edition {
+        padding: 0.15em 0.45em;
+        border-radius: 6px;
+        background: var(--rs-accent-tint);
+        color: var(--rs-accent-text);
+        font-size: 0.75rem;
+        vertical-align: middle;
+    }
+
+    .path .visual {
+        background-image: radial-gradient(120% 90% at 100% 0%, #f7ad3619, transparent 60%);
+    }
+
+    .ext {
 		font-size: 0.8125rem;
 		color: #9a9a9a;
 	}
@@ -172,7 +199,19 @@ const masks = [
 			grid-template-rows: auto auto;
 		}
 
-		.paint {
+        .packs {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: center;
+        }
+        .packs .visual {
+            flex: 0 0 auto;
+            flex-direction: row;
+            align-items: center;
+            min-height: 0;
+        }
+
+        .paint {
 			grid-row: span 2;
 		}
 
