@@ -2,7 +2,7 @@
 
 > **Purpose of this file.** This is the knowledge source for building the RAF Scatter documentation website. Part A is the user-facing documentation content (write the website pages from it). Part B is guidance for whoever builds the site: page structure, screenshots to capture, and facts that must not be changed.
 >
-> Product facts in this file match RAF Scatter **0.1.4** as tested in Blender 4.5, 5.0, 5.1 and 5.2. Author: **Rizki Alfajri** (RAF Pictures). Release model: **free add-on**; biome packs can be shared or sold separately.
+> RAF Scatter **0.2.0** by Rizki Alfajri (RAF Pictures). Use the edition comparison below for the website and mark Path Mode as Pro.
 
 ---
 
@@ -10,15 +10,16 @@
 
 ## 1. What is RAF Scatter?
 
-RAF Scatter is an ecosystem scattering toolkit for Blender. It places plants, rocks and any other objects on a surface ("ground"), with two ways of working:
+RAF Scatter is an ecosystem scattering toolkit for Blender. It places plants, rocks and any other objects on a surface ("ground"), with these workflows:
 
 - **Paint Mode** — paint the scatter by hand with brushes, directly on the ground.
 - **Procedural Mode** — let RAF Scatter distribute points automatically over the whole ground, then shape the result with masks.
+- **Path Mode (Pro)** — draw a curve or copy selected mesh edges to place details along a surface.
 
 Everything lives in one N-panel tab. Setups can be saved as **biomes** (reusable ecosystem presets) and shared as **biome packs** (`.rafpack`) that carry their own assets, so another user can load them without your asset library.
 
 Key features:
-- Two scatter modes: hand painting with a custom brush toolbar, and procedural distribution.
+- Both editions include hand painting with a custom brush toolbar, and procedural distribution.
 - Instancing from any object or collection, with random scale, rotation and offset.
 - Stackable **masks**: Texture, Position, Slope, Proximity, Vertex Group and baked Ambient Occlusion, most with an optional Edge Blend.
 - **Wind animation** for the instances, with Reset and Copy / Paste between systems.
@@ -33,17 +34,38 @@ Key features:
 
 ## 2. Requirements
 
-- **Blender 4.5 or newer** (tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS).
+- **Blender 4.5 or newer**.
 - Windows, macOS and Linux.
 
 ## 3. Installation
 
-1. Download `raf_scatter.zip` from the [GitHub Releases page](https://github.com/rafpictures-studios/raf-scatter/releases). Do not unzip it. (GitHub's green **Code > Download ZIP** button is not an installable add-on — it wraps the files in a `raf-scatter-main` folder.)
+1. Download **raf_scatter_free.zip** or **raf_scatter_pro.zip** and keep it zipped. Disable any previously enabled RAF Scatter edition before switching.
 2. In Blender: **Edit > Preferences > Add-ons**, click the drop-down arrow at the top right, choose **Install from Disk…**, and select the zip.
-3. Enable **RAF Scatter** in the list.
-4. In the 3D Viewport press **N** and open the **RAF Scatter** tab.
+3. Enable **RAF Scatter Free** or **RAF Scatter Pro**. Only one edition can be active.
+4. In the 3D Viewport press **N** and open the **RAF Scatter** tab. Check **Free Version** or **Pro Version** and **v.0.2.0** below the cover.
 
 Updating: install the new zip the same way; your saved biomes and installed packs stay where they are (they live in your Blender user folder, not inside the add-on).
+
+### Choose your edition
+
+| Feature | Free | Pro |
+| --- | --- | --- |
+| Paint, Procedural, Masks, Open Library and Wind | Yes | Yes |
+| Save and load biomes, install and export packs | Yes | Yes |
+| Path Random and Even, Mirror and selected edges | No | Yes |
+
+**Saving paths** — Save the Blender scene to keep Path systems. In 0.2.0, biome presets include Paint and Procedural systems only.
+
+### Path Mode (Pro)
+
+1. Register a mesh as **Target Ground**. Choose **Add Scatter System > Path** and click **Create Path**. Pen starts automatically. Place points on the surface or switch to Draw for a new freehand path.
+2. Press **Alt + Shift + W** for Pen, Draw, Tweak or Exit. Reopen an existing path with **Edit Path**. In Tweak, Shift-drag to box-select points on the active path.
+3. Choose **Even** for regularly spaced details. Pick **Stitch** (Straight, Cross, Double or Feather), **Bolt** (Hex, Countersunk or Round, with optional **Use Rings**) or **Custom Geometry**. For a custom object, choose **Geometry** and adjust **Shape > Scale** and **Rotate** to orient the object along the path. For stitching, assign a material before adding the `stitchUV` Attribute node.
+4. Choose **Random** for scattered assets along a curve. Enable **Use Instances** to access **Open Library** and Wind. Even has no Wind control.
+
+**Mirror** uses the Target Ground’s local axes. Click one axis or Shift-click to combine axes. Pen and Draw set defaults for new paths. Tweak edits the active path.
+
+**From selected edges** — Enter Edit Mode on one registered ground and select an unbranched chain or loop. Choose **Add Scatter System > Path (from selected edge)**. Each connected chain becomes an editable path in Tweak. Closed loops stay closed. This is a one-time copy. The mesh stays unchanged and later mesh edits do not update the path.
 
 ## 4. Core concepts
 
@@ -52,7 +74,7 @@ The workflow always follows the same chain: **Target Ground → Scatter System �
 | Term | Meaning |
 |---|---|
 | **Target Ground** | The mesh the scatter sits on. Every scatter system belongs to one ground. One mesh can be one ground only. |
-| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Its type (Paint or Procedural) is fixed when it is created. |
+| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Its type (Paint, Procedural or Pro Path) is fixed when it is created. |
 | **Instances** | The object or collection that is placed on every point. |
 | **Mask** | A filter in a system's stack that removes or keeps points (by texture, height, slope, distance, a painted vertex group, or baked ambient occlusion). Masks stack; the newest is on top. |
 | **Animation** | Movement added to a system's instances, below its masks. Today: **Wind**. |
@@ -121,7 +143,7 @@ See §8 for every mask.
 Collapsed by default, below Masks (header *Animation*, or *Animation (Wind)* while the wind is on).
 - **Wind** toggle — animates the instances with wind; click again to turn it off. Next to it: **Reset** (every wind setting back to its default), **Copy** and **Paste** — copy the wind settings of one system and paste them into another so both move the same (Paste turns the wind on there if needed; it is greyed in the system you copied from). Needs instances: without **Use Instances** the button is greyed and says *Turn on Use Instances first*.
 - Settings while on: **Speed** (20), **Power** (0.2), **Scale** (1), **Distortion** (10), **Switch Direction** (off); none of them goes below 0.
-- While the wind is on, **Random Rotation** is set to 0 and **Align Surface** is turned off, and both are greyed in the instance settings — the wind only works without them. Turning the wind off gives them their previous values back.
+- Wind locks **Random Rotation** at zero. **Align Surface** keeps its setting.
 - Works in Paint and Procedural systems; it is saved in biomes and kept by Duplicate. Play the timeline to see it.
 
 ## 7. Paint Mode in depth
@@ -230,7 +252,7 @@ A biome pack is one file that contains biomes **and everything they need**: the 
 **Only include assets you have the right to share.** Packs never contain file paths from your computer.
 
 ### 11.4 Selling packs
-Packs have no copy protection. The free add-on's licence does not cover your packs — they are your own content, and you choose their licence.
+Packs have no copy protection. Choose a licence for the content you own.
 
 ## 12. Preferences reference
 
@@ -277,6 +299,8 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 
 ## 16. Changelog & Roadmap
 
+**0.2.0** — Free and Pro installers, edition and version under the panel cover, and Pro Path Mode with Even and Random distribution, Mirror and selected-edge conversion. Wind preserves surface alignment.
+
 **0.1.4** (31 Oct 2026)
 - The add-on preferences show when a newer RAF Scatter is available, with a Download button (checks about once a day, only with Allow Online Access on).
 - Pack biomes load every instance with its own mesh.
@@ -304,7 +328,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 - First public release.
 
 Roadmap:
-- **Path Mode** — scatter along a path curve (next version).
+
 - More animations next to Wind.
 
 ---
@@ -312,7 +336,7 @@ Roadmap:
 # PART B — Notes for building the website
 
 ## B1. Suggested site map
-1. **Home** — what it is, hero image/GIF of painting, key features (§1), download button (→ GitHub Releases, see B3), "Free" badge.
+1. **Home** — show both editions and a link to the Pro Path Mode walkthrough. Use the comparison in section 3 for download buttons.
 2. **Getting Started** — Requirements (§2), Installation (§3), Quick Start (§5).
 3. **Concepts** — §4 with a simple diagram: Ground → Systems → Masks.
 4. **User Guide**
@@ -342,21 +366,21 @@ Roadmap:
 - Delete Target Ground confirmation (press X on a ground).
 - AO bake progress bar in the Masks section.
 - Biome load progress bar above the Scatter System list.
-- Wind on: Animation section with its settings and the greyed Random Rotation / Align Surface; a short looping GIF of grass in the wind.
+- Wind on with Random Rotation locked and Align Surface available.
 - Make Node Groups Local confirmation (link icon in the panel header).
 - AO Mask before (Bake AO button) and after the bake (settings), with a render of the result.
 - Export Biome Pack dialog.
 
 ## B3. Facts that must stay exact
 - UI names: **Paint Mode**, **Procedural Mode**, **Target Ground**, **Scatter System**, **Masks**, **Use Instances**, **Open Library**, **Start Painting / Stop Painting**, **Save Biome Preset**, **Load Biome**, **Install Pack…**, **Export Pack…**, **My Biomes / Imported**, **RAF Biome Installer**. Never call Paint Mode "Manual Mode". The filters are **Masks** (renamed from "Effectors" after 0.1.0 testing); never call them "Effectors" or "layers".
-- The animation is named **Wind** (section **Animation**); while it is on, Random Rotation is 0 and Align Surface is off.
+- The animation is named **Wind**. It preserves Align Surface.
 - File extensions: **`.rafbiome`** (one biome), **`.rafpack`** (pack).
 - Supported Blender: **4.5+, tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS**.
 - Slope Mask and Vertex Mask are **Procedural only**. AO Mask works in both modes and needs **Bake AO**.
 - Painted points are **not** stored in biomes.
 - Website: **https://raf-scatter-docs.vercel.app/** — used as the add-on's Documentation link (`bl_info["doc_url"]`) and the Preferences **Website** button (`_LINKS` in `preferences.py`, with Instagram and YouTube).
 - Source code: **https://github.com/rafpictures-studios/raf-scatter** (public repo; link it in the footer next to Instagram and YouTube).
-- Download: **https://github.com/rafpictures-studios/raf-scatter/releases** — every Download button points here; the file is `raf_scatter.zip`. Never link the repo's "Download ZIP".
+- Download buttons should use separate verified Free and Pro release links. Never use the repository source ZIP.
 - Licence: not decided yet — do not state one on the site.
 
 ## B3b. Keep the kitchen closed

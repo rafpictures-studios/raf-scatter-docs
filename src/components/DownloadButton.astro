@@ -1,16 +1,1 @@
----
-/** Download button. Shows a clearly marked placeholder until `product.downloadUrl` is set. */
-import { product } from '../data/product';
----
-
-{
-	product.downloadUrl ? (
-		<a class="rs-btn rs-btn--primary" href={product.downloadUrl}>
-			Download
-		</a>
-	) : (
-		<span class="rs-btn rs-btn--primary rs-btn--placeholder" aria-disabled="true" title="Download link not set yet">
-			Download (link coming soon)
-		</span>
-	)
-}
+<a class="rs-btn rs-btn--primary" href="/getting-started/installation/#choose-your-edition">Choose your edition</a>

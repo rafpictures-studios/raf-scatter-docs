@@ -1,0 +1,29 @@
+---
+title: Path Mode (Pro)
+description: Draw stitches, bolts and scattered assets along a surface in RAF Scatter Pro.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+## Create a path
+
+1. Register a mesh as **Target Ground**. Choose **Add Scatter System > Path** and click **Create Path**. Pen starts automatically. Place points on the surface or switch to Draw for a new freehand path.
+2. Press **Alt + Shift + W** for Pen, Draw, Tweak or Exit. Reopen an existing path with **Edit Path**. In Tweak, Shift-drag to box-select points on the active path.
+
+<Screenshot name="path-mirror" caption="Two Path systems on the same Target Ground in RAF Scatter Pro." />
+
+## Space elements along the path
+
+Choose **Even** for regularly spaced details. Pick **Stitch** (Straight, Cross, Double or Feather), **Bolt** (Hex, Countersunk or Round, with optional **Use Rings**) or **Custom Geometry**. For a custom object, choose **Geometry** and adjust **Shape > Scale** and **Rotate** to orient the object along the path. For stitching, assign a material before adding the `stitchUV` Attribute node.
+
+Choose **Random** for scattered assets along a curve. Enable **Use Instances** to access **Open Library** and Wind. Even has no Wind control.
+
+## Mirror a path
+
+**Mirror** uses the Target Ground’s local axes. Click one axis or Shift-click to combine axes. Pen and Draw set defaults for new paths. Tweak edits the active path.
+
+**From selected edges** . Enter Edit Mode on one registered ground and select an unbranched chain or loop. Choose **Add Scatter System > Path (from selected edge)**. Each connected chain becomes an editable path in Tweak. Closed loops stay closed. This is a one-time copy. The mesh stays unchanged and later mesh edits do not update the path.
+
+## Save your paths
+
+Save the Blender scene to keep Path systems. Biome presets store Paint and Procedural systems only.

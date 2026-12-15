@@ -4,7 +4,7 @@
  */
 export const product = {
 	name: 'RAF Scatter',
-	version: '0.1.4',
+	version: '0.2.0',
 	author: 'Rizki Alfajri',
 	studio: 'RAF Pictures',
 	/** §B3: 4.5+, tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS. */
@@ -12,9 +12,6 @@ export const product = {
 	blenderTested: 'Tested on 4.5 LTS, 5.0, 5.1 and 5.2 LTS',
 	platforms: 'Windows, macOS, Linux',
 
-	/** §B3: every Download button points here; the file is raf_scatter.zip. Never the repo's "Download ZIP". */
-	downloadUrl: 'https://github.com/rafpictures-studios/raf-scatter/releases',
-	downloadFile: 'raf_scatter.zip',
 	/** §B3: public source repo, linked in the footer next to Instagram and YouTube. */
 	sourceUrl: 'https://github.com/rafpictures-studios/raf-scatter',
 
