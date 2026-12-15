@@ -12,6 +12,18 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 <Screenshot name="path-mirror" caption="Two Path systems on the same Target Ground in RAF Scatter Pro." />
 
+## Use the viewport controls
+
+<Screenshot name="path-tools" caption="During a path session, use the Paths list to select a curve and the tool deck to change how you edit it." />
+
+**Paths** lists the curves in the active Path system. Click a row to make that path active. Use its eye to hide or show it. **Overlay** controls the path guides. Enable **Behind** when you need to see a guide through the ground.
+
+| Tool deck | When to use it |
+| --- | --- |
+| **Pen** | Click the surface to place each point. Use it for a seam that needs to pass through specific locations. |
+| **Draw** | Drag on the surface to sketch a freehand route, such as a winding trail. |
+| **Tweak** | Select and drag points on the active path. Shift-drag to box-select several points for a wider adjustment. |
+
 ## Space elements along the path
 
 Choose **Even** for regularly spaced details. Pick **Stitch** (Straight, Cross, Double or Feather), **Bolt** (Hex, Countersunk or Round, with optional **Use Rings**) or **Custom Geometry**. For a custom object, choose **Geometry** and adjust **Shape > Scale** and **Rotate** to orient the object along the path. For stitching, assign a material before adding the `stitchUV` Attribute node.
@@ -22,7 +34,9 @@ Choose **Random** for scattered assets along a curve. Enable **Use Instances** t
 
 **Mirror** uses the Target Ground’s local axes. Click one axis or Shift-click to combine axes. Pen and Draw set defaults for new paths. Tweak edits the active path.
 
-**From selected edges** . Enter Edit Mode on one registered ground and select an unbranched chain or loop. Choose **Add Scatter System > Path (from selected edge)**. Each connected chain becomes an editable path in Tweak. Closed loops stay closed. This is a one-time copy. The mesh stays unchanged and later mesh edits do not update the path.
+## Create paths from selected edges
+
+Enter Edit Mode on one registered ground and select an unbranched chain or loop. Choose **Add Scatter System > Path (from selected edge)**. Each connected chain becomes an editable path in Tweak. Closed loops stay closed. This is a one-time copy. The mesh stays unchanged and later mesh edits do not update the path.
 
 ## Save your paths
 
