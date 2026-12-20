@@ -2,7 +2,7 @@
 
 > **Purpose of this file.** This is the knowledge source for building the RAF Scatter documentation website. Part A is the user-facing documentation content (write the website pages from it). Part B is guidance for whoever builds the site: page structure, screenshots to capture, and facts that must not be changed.
 >
-> RAF Scatter **0.2.0** by Rizki Alfajri (RAF Pictures). Use the edition comparison below for the website and mark Path Mode as Pro.
+> RAF Scatter **0.2.0** by Rizki Alfajri (RAF Pictures). All three scatter modes are included in the free add-on.
 
 ---
 
@@ -14,12 +14,12 @@ RAF Scatter is an ecosystem scattering toolkit for Blender. It places plants, ro
 
 - **Paint Mode** — paint the scatter by hand with brushes, directly on the ground.
 - **Procedural Mode** — let RAF Scatter distribute points automatically over the whole ground, then shape the result with masks.
-- **Path Mode (Pro)** — draw a curve or copy selected mesh edges to place details along a surface.
+- **Path Mode** — draw a curve or copy selected mesh edges to place details along a surface.
 
 Everything lives in one N-panel tab. Setups can be saved as **biomes** (reusable ecosystem presets) and shared as **biome packs** (`.rafpack`) that carry their own assets, so another user can load them without your asset library.
 
 Key features:
-- Both editions include hand painting with a custom brush toolbar, and procedural distribution.
+- RAF Scatter includes hand painting with a custom brush toolbar, and procedural distribution.
 - Instancing from any object or collection, with random scale, rotation and offset.
 - Stackable **masks**: Texture, Position, Slope, Proximity, Vertex Group and baked Ambient Occlusion, most with an optional Edge Blend.
 - **Wind animation** for the instances, with Reset and Copy / Paste between systems.
@@ -39,24 +39,16 @@ Key features:
 
 ## 3. Installation
 
-1. Download **raf_scatter_free.zip** or **raf_scatter_pro.zip** and keep it zipped. Disable any previously enabled RAF Scatter edition before switching.
+1. Download the RAF Scatter add-on ZIP from the [RAF Pictures website](https://rafpictures.vercel.app/) and keep it zipped.
 2. In Blender: **Edit > Preferences > Add-ons**, click the drop-down arrow at the top right, choose **Install from Disk…**, and select the zip.
-3. Enable **RAF Scatter Free** or **RAF Scatter Pro**. Only one edition can be active.
-4. In the 3D Viewport press **N** and open the **RAF Scatter** tab. Check **Free Version** or **Pro Version** and **v.0.2.0** below the cover.
+3. Enable **RAF Scatter** in the add-ons list.
+4. In the 3D Viewport press **N** and open the **RAF Scatter** tab.
 
 Updating: install the new zip the same way; your saved biomes and installed packs stay where they are (they live in your Blender user folder, not inside the add-on).
 
-### Choose your edition
-
-| Feature | Free | Pro |
-| --- | --- | --- |
-| Paint, Procedural, Masks, Open Library and Wind | Yes | Yes |
-| Save and load biomes, install and export packs | Yes | Yes |
-| Path Random and Even, Mirror and selected edges | No | Yes |
-
 **Saving paths** — Save the Blender scene to keep Path systems. In 0.2.0, biome presets include Paint and Procedural systems only.
 
-### Path Mode (Pro)
+### Path Mode
 
 1. Register a mesh as **Target Ground**. Choose **Add Scatter System > Path** and click **Create Path**. Pen starts automatically. Place points on the surface or switch to Draw for a new freehand path.
 2. Press **Alt + Shift + W** for Pen, Draw, Tweak or Exit. Reopen an existing path with **Edit Path**. In Tweak, Shift-drag to box-select points on the active path.
@@ -74,7 +66,7 @@ The workflow always follows the same chain: **Target Ground → Scatter System �
 | Term | Meaning |
 |---|---|
 | **Target Ground** | The mesh the scatter sits on. Every scatter system belongs to one ground. One mesh can be one ground only. |
-| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Its type (Paint, Procedural or Pro Path) is fixed when it is created. |
+| **Scatter System** | One layer of scattered points + instances on a ground (for example "grass", "rocks"). Its type (Paint, Procedural or Path) is fixed when it is created. |
 | **Instances** | The object or collection that is placed on every point. |
 | **Mask** | A filter in a system's stack that removes or keeps points (by texture, height, slope, distance, a painted vertex group, or baked ambient occlusion). Masks stack; the newest is on top. |
 | **Animation** | Movement added to a system's instances, below its masks. Today: **Wind**. |
@@ -299,7 +291,7 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 
 ## 16. Changelog & Roadmap
 
-**0.2.0** — Free and Pro installers, edition and version under the panel cover, and Pro Path Mode with Even and Random distribution, Mirror and selected-edge conversion. Wind preserves surface alignment.
+**0.2.0** — Free release including Path Mode with Even and Random distribution, Mirror and selected-edge conversion. Wind preserves surface alignment.
 
 **0.1.4** (31 Oct 2026)
 - The add-on preferences show when a newer RAF Scatter is available, with a Download button (checks about once a day, only with Allow Online Access on).
@@ -336,7 +328,7 @@ Roadmap:
 # PART B — Notes for building the website
 
 ## B1. Suggested site map
-1. **Home** — show both editions and a link to the Pro Path Mode walkthrough. Use the comparison in section 3 for download buttons.
+1. **Home** — introduce the free add-on and link to the Path Mode walkthrough.
 2. **Getting Started** — Requirements (§2), Installation (§3), Quick Start (§5).
 3. **Concepts** — §4 with a simple diagram: Ground → Systems → Masks.
 4. **User Guide**
@@ -380,7 +372,7 @@ Roadmap:
 - Painted points are **not** stored in biomes.
 - Website: **https://raf-scatter-docs.vercel.app/** — used as the add-on's Documentation link (`bl_info["doc_url"]`) and the Preferences **Website** button (`_LINKS` in `preferences.py`, with Instagram and YouTube).
 - Source code: **https://github.com/rafpictures-studios/raf-scatter** (public repo; link it in the footer next to Instagram and YouTube).
-- Download buttons should use separate verified Free and Pro release links. Never use the repository source ZIP.
+- Link to the free installer or installation guide. Never use the repository source ZIP.
 - Licence: not decided yet — do not state one on the site.
 
 ## B3b. Keep the kitchen closed

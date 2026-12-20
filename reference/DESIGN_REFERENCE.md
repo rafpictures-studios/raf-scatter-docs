@@ -93,7 +93,7 @@ One radius system, applied everywhere:
 | Component | Rule |
 |---|---|
 | **Home hero** | Headline, one subtext line (max 20 words), two buttons (Download primary, Quick Start secondary), then the hero media. No eyebrow, no version label, no meta strip under the buttons. |
-| **Home bento** | Paint Mode spans two rows. Procedural Mode and Path Mode (Pro) stack beside it. Biome Packs spans both columns below. Each cell shows real add-on icons in a dark well. |
+| **Home bento** | Paint Mode spans two rows. Procedural Mode and Path Mode stack beside it. Biome Packs spans both columns below. Each cell shows real add-on icons in a dark well. |
 | **Buttons** | Primary = solid heading-colour fill with background-colour text. Secondary = surface fill + 1 px strong line. Press state moves 1 px down. Labels stay on one line. |
 | **Notes** (`:::note`, `:::tip`, `:::caution`, `:::danger`) | A quiet paragraph on the surface colour. No icon, no side stripe, no tinted background. The title is set run-in as the bold opening sentence (a period is added automatically, so write titles without one). Fully monochrome: note/tip sit on the grey surface; caution/danger are transparent with a 1 px strong-line outline instead of a colour. |
 | **Tags** (e.g. "Procedural only") | Small, sentence case, accent-tinted, 6 px radius. |

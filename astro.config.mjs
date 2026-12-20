@@ -52,7 +52,7 @@ export default defineConfig({
 					label: 'User Guide',
 					items: [
 						{ label: 'The N-panel', slug: 'guide/n-panel' },
-						{ label: 'Path Mode (Pro)', slug: 'guide/path-mode' },
+						{ label: 'Path Mode', slug: 'guide/path-mode' },
 						{ label: 'Paint Mode', slug: 'guide/paint-mode' },
 						{ label: 'Procedural Mode', slug: 'guide/procedural-mode' },
 						{ label: 'Instances & Scatter Library', slug: 'guide/instances-library' },
