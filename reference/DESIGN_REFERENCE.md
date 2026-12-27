@@ -49,7 +49,7 @@ Defined in `src/styles/tokens.css`. No pure `#000` or `#fff`: off-black and off-
 
 **Links and the current page carry no colour.** In the sidebar and "On this page", the current item is set apart by weight only (bold, full-strength text). Links in content are semibold, in heading colour, with a grey underline that darkens on hover. The accent is kept only for small tags (e.g. "Procedural only") and the violet wash in the Procedural bento cell. The brand green of `manual.png` appears only inside the icons themselves and as a faint wash behind the Paint Mode bento cell.
 
-**Background:** a subtle dot grid (1 px dots every 22 px, fixed to the window). Dot colour `#ffffff1c` on dark, `#1414141c` on light.
+**Background:** a subtle dot grid (1 px dots every 36 px, fixed to the window). Dot colour `#ffffff1c` on dark, `#1414141c` on light.
 
 No status colours: warnings are set apart by an outline, not by yellow or red.
 
@@ -85,7 +85,7 @@ One radius system, applied everywhere:
 - **Desktop:** floating sidebar card (300 px wide, inset 8 px from the window edge). Logo tile + "RAF Scatter" on top, then the B1 navigation, and at the bottom the **Search** field with the theme toggle beside it. There is no top bar.
 - **Content column:** every page starts at the same left edge: sidebar + 5 rem gap (10 rem from 72 rem wide). Docs pages are 42 rem (672 px) wide; the home page is 56 rem (no table of contents there). From 72 rem wide, the "On this page" list (15 rem) sits directly right of the content.
 - **Mobile:** the sidebar becomes a top bar card (logo + name, search icon, theme toggle, "Menu" button). The menu opens as a card below it.
-- **Home:** hero â†’ three-cell bento â†’ key features in two grouped columns â†’ closing call to action. Each section uses a different layout family.
+- **Home:** hero â†’ four-cell bento â†’ key features in two grouped columns â†’ closing call to action. Each section uses a different layout family.
 - **Docs pages:** title, lead paragraph, then content. Sections are separated by space, not by a rule above every heading.
 
 ## 1.6 Components
@@ -93,7 +93,7 @@ One radius system, applied everywhere:
 | Component | Rule |
 |---|---|
 | **Home hero** | Headline, one subtext line (max 20 words), two buttons (Download primary, Quick Start secondary), then the hero media. No eyebrow, no version label, no meta strip under the buttons. |
-| **Home bento** | Exactly three cells. Paint Mode is the large cell; Procedural Mode and Biome Packs are stacked beside it. Each cell shows real add-on icons in a dark well. |
+| **Home bento** | Paint Mode spans two rows. Procedural Mode and Path Mode stack beside it. Biome Packs spans both columns below. Each cell shows real add-on icons in a dark well. |
 | **Buttons** | Primary = solid heading-colour fill with background-colour text. Secondary = surface fill + 1 px strong line. Press state moves 1 px down. Labels stay on one line. |
 | **Notes** (`:::note`, `:::tip`, `:::caution`, `:::danger`) | A quiet paragraph on the surface colour. No icon, no side stripe, no tinted background. The title is set run-in as the bold opening sentence (a period is added automatically, so write titles without one). Fully monochrome: note/tip sit on the grey surface; caution/danger are transparent with a 1 px strong-line outline instead of a colour. |
 | **Tags** (e.g. "Procedural only") | Small, sentence case, accent-tinted, 6 px radius. |

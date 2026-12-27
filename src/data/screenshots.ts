@@ -16,6 +16,14 @@ export interface ShotSpec {
 }
 
 export const screenshots = {
+    'path-tools': {
+        description: 'Path editing controls in the Blender viewport.',
+        alt: 'The Paths overlay and the Pen, Draw and Tweak tool deck shown while editing a Path system.',
+    },
+    'path-mirror': {
+        description: 'Path systems on a plane in Blender.',
+        alt: 'Blender viewport showing mirrored paths selected on a plane and two systems in the RAF Scatter 0.2.0 panel.',
+    },
 	'npanel-overview': {
 		description: 'N-panel overview with a ground, coloured systems, Masks and Animation open.',
 		alt: 'The RAF Scatter N-panel: Target Ground, three colour-tagged scatter systems, Procedural Mode, an AO Mask and the Wind animation.',

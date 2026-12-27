@@ -15,7 +15,7 @@ html {
 body {
 	background-color: var(--rs-bg);
 	background-image: radial-gradient(circle at 1px 1px, var(--rs-dot) 1px, transparent 0);
-	background-size: 22px 22px;
+	background-size: 36px 36px;
 	background-attachment: fixed;
 	color: var(--rs-text-body);
 	font-size: var(--sl-text-body);
