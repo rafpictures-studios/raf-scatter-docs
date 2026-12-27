@@ -5,9 +5,8 @@ lead: Animation moves a system's instances. It sits below <em>Masks</em> in the 
 ---
 
 import { Steps } from '@astrojs/starlight/components';
-import Screenshot from '../../../components/Screenshot.astro';
 
-<Screenshot name="animation-wind" />
+
 
 ## Turn on the wind
 
@@ -21,7 +20,7 @@ import Screenshot from '../../../components/Screenshot.astro';
 
 </Steps>
 
-Click **Wind** again to turn it off. It works in Paint and Procedural systems, is saved in [biomes](/biomes/) and is kept when you **Duplicate** a system.
+Click **Wind** again to turn it off. Wind is available in Paint, Procedural and [Path Random](/guide/path-mode/). In Paint and Procedural, wind settings are saved in [biomes](/biomes/) and kept when you **Duplicate** a system.
 
 ## Settings
 
@@ -46,5 +45,5 @@ The three buttons next to **Wind**:
 ## What the wind changes
 
 :::caution[Random Rotation and Align Surface]
-While the wind is on, **Random Rotation** is set to 0 and **Align Surface** is turned off, and both are greyed in the instance settings: the wind only works without them. Turning the wind off gives them their previous values back.
+**Wind** locks **Random Rotation** at zero. **Align Surface** keeps its setting.
 :::

@@ -54,6 +54,7 @@ export default defineConfig({
 						{ label: 'The N-panel', slug: 'guide/n-panel' },
 						{ label: 'Paint Mode', slug: 'guide/paint-mode' },
 						{ label: 'Procedural Mode', slug: 'guide/procedural-mode' },
+						{ label: 'Path Mode', slug: 'guide/path-mode' },
 						{ label: 'Instances & Scatter Library', slug: 'guide/instances-library' },
 						{ label: 'Masks', slug: 'guide/masks' },
 						{ label: 'Animation', slug: 'guide/animation' },

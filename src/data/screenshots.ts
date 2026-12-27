@@ -102,6 +102,26 @@ export const screenshots = {
 		description: 'Export Biome Pack dialog.',
 		alt: 'The Export Biome Pack dialog with Name, Author, Version and the biome list.',
 	},
+	'path-create': {
+		description: 'Create Path in a new Path system.',
+		alt: 'The Create Path button above the Even and Random (Scatter) options, with Random selected.',
+	},
+	'path-tools': {
+		description: 'The Path Tools pie menu.',
+		alt: 'The Path Tools pie menu with Pen, Draw, Tweak and Exit over a path in the viewport.',
+	},
+	'path-even': {
+		description: 'Even distribution with Stitch selected.',
+		alt: 'A curved path beside the Even controls for Stitch element, type, spacing and shape.',
+	},
+	'path-random': {
+		description: 'Random distribution with an object instance.',
+		alt: 'Pebbles along a curved path and the Random (Scatter) controls, including Scale Min, Scale Max and Rotate Max.',
+	},
+	'path-mirror': {
+		description: 'Mirror on the local X axis in Tweak.',
+		alt: 'The X axis selected in the Mirror controls, with the active path and its mirrored counterpart in the viewport.',
+	},
 } satisfies Record<string, ShotSpec>;
 
 export type ShotName = keyof typeof screenshots;

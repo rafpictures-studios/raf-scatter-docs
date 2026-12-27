@@ -1,0 +1,57 @@
+﻿---
+title: Path Mode
+description: Draw paths or copy selected edges to place details on a ground.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+## Create a path
+
+1. Register a mesh as **Target Ground**.
+2. Choose **Add Scatter System > Path**. New Path systems start in **Random (Scatter)**.
+3. Click **Create Path**. **Pen** starts automatically. Click on the surface to place points, or switch to **Draw** to make a freehand path.
+
+<Screenshot name="path-create" caption="Start with Create Path in the Path Mode panel." />
+
+## Edit a path
+
+Click **Edit Path** to reopen an existing path. In the viewport, press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>W</kbd> to open **Path Tools** and choose **Pen**, **Draw**, **Tweak**, or **Exit**. In **Tweak**, Shift-drag to box-select points on the active path.
+
+<Screenshot name="path-tools" caption="Path Tools lets you switch between point placement, freehand drawing, and editing." />
+
+## Choose a distribution
+
+### Even
+
+Choose **Even** for regularly spaced details. Use **Spacing** to set the distance between them.
+
+<Screenshot name="path-even" caption="Even with Stitch selected. Element and Type control what is placed along the path." />
+
+- **Stitch** offers **Straight**, **Cross**, **Double**, and **Feather**. Assign a material before adding the `stitchUV` Attribute node.
+- **Bolt** offers **Hex** and **Round**, with optional **Use Rings**.
+- **Custom Geometry** uses an object you pick under **Geometry**. Adjust **Shape > Scale** and **Rotate** to orient it along the path.
+
+### Random
+
+Choose **Random (Scatter)** for scattered assets along the curve. Click **Use Instances** to enable instances. The button gives way to **Open Library** and **Preferences**.
+
+<Screenshot name="path-random" caption="Random (Scatter) with Pebble selected as the source object." />
+
+Use **Scale Min**, **Scale Max**, and **Rotate Max** for variation. **Reset** keeps instances enabled and retains the selected source. **Wind** is available in Random.
+
+## Mirror a path
+
+**Mirror** uses the Target Ground's local axes. Click one axis or Shift-click to combine axes. In **Pen** and **Draw**, the choice becomes the default for new paths. In **Tweak**, it applies to the active path.
+
+<Screenshot name="path-mirror" caption="X is active in Tweak. The selected path is on the right and its mirrored counterpart is on the left." />
+
+## Create paths from selected edges
+
+1. On a registered **Target Ground**, enter **Edit Mode** and select an unbranched chain or loop.
+2. Choose **Add Scatter System > Path (from selected edge)**. Each connected chain becomes an editable path in **Tweak**. Closed loops stay closed.
+
+The conversion copies the edges once. Later mesh edits leave the path as it was when copied.
+
+## Save your work
+
+Save the Blender scene to keep Path systems. Biome presets include Paint and Procedural systems.

@@ -1,32 +1,18 @@
 ---
 title: Sharing .blend files
-description: How to send a .blend file to someone who does not have RAF Scatter.
-lead: A file made with RAF Scatter needs the add-on to open correctly. To send it to someone who does not have RAF Scatter, make its node groups local first.
+description: Prepare a Blender file for sharing and remove unused scatter assets.
 ---
-
-import { Steps } from '@astrojs/starlight/components';
-import Screenshot from '../../../components/Screenshot.astro';
-
-On any computer that has RAF Scatter installed, your files simply open; nothing to do.
 
 ## Send a file to someone without RAF Scatter
 
-<Steps>
+1. In **3D Viewport > N > RAF Scatter**, click the **link icon** in the panel header.
+2. In **Make Scatter Resources Local**, leave **Include Instance Assets** checked when sharing the file. This includes the scatter objects, collections, materials and textures Blender can pack. Enable **Show All Inputs in Modifiers** if the recipient needs to adjust them from Blender's modifier panel.
+3. Click **Make Local**, review any warning about external files, then save the `.blend`.
 
-1. Finish the scene first: do this last, right before sending. Systems added afterwards need it again.
+To include new scatter resources automatically in a file already prepared this way, enable **Auto Make Local** in **Preferences > Add-ons > RAF Scatter > File Portability**.
 
-2. Click the **link** icon in the RAF Scatter panel header (**Make Node Groups Local**).
+### Clean up unused scatter assets
 
-3. Optional: tick **Show All Inputs in Modifiers** to also show every setting in Blender's modifier panel.
-
-4. Click **Make Local**, then save and send the file.
-
-</Steps>
-
-<Screenshot name="make-local-dialog" />
-
-The file now opens and renders correctly without the add-on.
-
-:::tip[Pink or missing node groups on another computer?]
-The file was sent without **Make Node Groups Local** and that computer has no RAF Scatter. Install the add-on there, or make the groups local before sending.
-:::
+1. In **Object Mode**, click the **broom icon** next to **Make Local** in the RAF Scatter header.
+2. Review the preview of unused objects, collections, and unshared resources from **SCATTER**. After Make Local, the dialog also shows any unused library links it can remove.
+3. Click **Clean Up**, then save the file. Assets and resources still in use are kept. Source files stay on disk.
