@@ -40,7 +40,7 @@ Key features:
 
 ## 3. Installation
 
-1. Download `raf_scatter.zip` from the [GitHub Releases](https://github.com/rafpictures-studios/raf-scatter/releases/download/v0.2.1/raf_scatter.zip). Do not unzip it. (GitHub's green **Code > Download ZIP** button is not an installable add-on — it wraps the files in a `raf-scatter-main` folder.)
+1. Download `raf_scatter.zip` from the [RAF Scatter download page](https://rafpictures.vercel.app/raf-scatter.html). Do not unzip it. (GitHub's green **Code > Download ZIP** button is not an installable add-on — it wraps the files in a `raf-scatter-main` folder.)
 2. In Blender: **Edit > Preferences > Add-ons**, click the drop-down arrow at the top right, choose **Install from Disk…**, and select the zip.
 3. Enable **RAF Scatter** in the list.
 4. In the 3D Viewport press **N** and open the **RAF Scatter** tab.
@@ -305,8 +305,19 @@ On macOS / Linux the same folders are under Blender's user config folder (`~/Lib
 ## 16. Changelog & Roadmap
 
 **0.2.1** (25 Dec 2026)
-- New Path systems start in Random. Random has Scale Min, Scale Max and Rotate Max.
-- Make Local can include instance assets. Auto Make Local handles new scatter resources, and Clean Up previews unused scatter assets and library links.
+- One free installer includes **Paint**, **Procedural**, and **Path Mode**.
+- **Path Mode.** Use **Pen**, **Draw**, or **Tweak**, or copy selected mesh edges into a path. Place instances, stitches, or bolts, and mirror paths across multiple axes.
+- **Path distribution.** New systems start in **Random (Scatter)** with **Scale Min**, **Scale Max**, and **Rotate Max**. **Use Instances** gives way to **Open Library** and **Preferences** after activation. **Even** offers **Hex** and **Round** bolts.
+- **Edit Path** follows your custom viewport navigation shortcuts.
+- **Paint Mode** hides Blender's tool settings during painting and updates the HUD to match the active brush.
+- **Procedural Mode** keeps **Target Ground** hidden in the modifier controls.
+- **Make Local** can include instance assets, materials, and packable textures. Enable **Auto Make Local** to include new scatter resources in files already prepared for sharing.
+- **Clean Up** previews unused scatter assets and can remove empty library links after **Make Local**. Shared resources and source files are kept.
+- The **Website** button in Preferences opens RAF Pictures.
+
+Installation verified on Blender 4.5.1 LTS, 5.1.0, and 5.2.0 LTS.
+
+[View the GitHub release](https://github.com/rafpictures-studios/raf-scatter/releases/tag/v0.2.1).
 
 **0.2.0**
 - Path Mode adds Even and Random distribution, Mirror and selected-edge conversion. Wind preserves Align Surface.
@@ -391,7 +402,7 @@ Roadmap:
 - Painted points are **not** stored in biomes.
 - Website: **https://raf-scatter-docs.vercel.app/** — used as the add-on's Documentation link. Preferences **Website** opens RAF Pictures.
 - Source code: **https://github.com/rafpictures-studios/raf-scatter** (public repo; link it in the footer next to Instagram and YouTube).
-- Download: **https://github.com/rafpictures-studios/raf-scatter/releases/download/v0.2.1/raf_scatter.zip** — every Download button points here; the file is `raf_scatter.zip`. Never link the repo's "Download ZIP".
+- Download: **https://rafpictures.vercel.app/raf-scatter.html** — every Download button points here; the file is `raf_scatter.zip`. Never link the repo's "Download ZIP".
 - Licence: not decided yet — do not state one on the site.
 
 ## B3b. Keep the kitchen closed

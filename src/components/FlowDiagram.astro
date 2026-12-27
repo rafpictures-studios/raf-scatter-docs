@@ -6,7 +6,7 @@ import { icons } from '../data/icons';
 
 const steps = [
 	{ title: 'Target Ground', text: 'The mesh the scatter sits on. One mesh can be one ground only.' },
-	{ title: 'Scatter System', text: 'One layer of points + instances. Paint or Procedural, fixed at creation.' },
+	{ title: 'Scatter System', text: 'One layer of points + instances. Paint, Procedural or Path, fixed at creation.' },
 	{ title: 'Masks', text: 'Filters that remove or keep points. They stack; the newest is on top.' },
 ];
 ---
@@ -21,6 +21,11 @@ const steps = [
 					</span>
 				)}
 				<div class="node">
+					{i === 0 && (
+						<span class="icons" aria-hidden="true">
+							<span class="ground-icon"><Icon name="mountains" size="1.25rem" /></span>
+						</span>
+					)}
 					{i === 1 && (
 						<span class="icons" aria-hidden="true">
 							<Image src={icons.paint} alt="" width={48} height={48} />
@@ -67,12 +72,19 @@ const steps = [
 		margin-bottom: 0.5rem;
 	}
 
-	.icons img {
+	.icons img,
+	.ground-icon {
 		width: 1.75rem;
 		height: 1.75rem;
 		padding: 0.25rem;
 		border-radius: 6px;
 		background-color: var(--rs-well);
+	}
+
+	.ground-icon {
+		display: inline-grid;
+		place-items: center;
+		color: #e0e0e0;
 	}
 
 	.title {

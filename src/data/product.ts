@@ -13,7 +13,7 @@ export const product = {
 	platforms: 'Windows, macOS, Linux',
 
 	/** §B3: every Download button points here; the file is raf_scatter.zip. Never the repo's "Download ZIP". */
-	downloadUrl: 'https://github.com/rafpictures-studios/raf-scatter/releases/download/v0.2.1/raf_scatter.zip',
+	downloadUrl: 'https://rafpictures.vercel.app/raf-scatter.html',
 	downloadFile: 'raf_scatter.zip',
 	/** §B3: public source repo, linked in the footer next to Instagram and YouTube. */
 	sourceUrl: 'https://github.com/rafpictures-studios/raf-scatter',
